@@ -45,7 +45,7 @@
         </a>
       </nav>
       <div class="sidebar-footer">
-        <span class="version-badge">v1.1.0</span>
+        <span class="version-badge">v1.1.1</span>
       </div>
     </aside>
 

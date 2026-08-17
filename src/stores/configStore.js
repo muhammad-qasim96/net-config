@@ -182,8 +182,8 @@ export const useConfigStore = defineStore('config', () => {
 
   function generateCisco() {
     const model = currentModel.value
-    const mgmt = model.mgmtIface || 'Vlan1'
     const vlan = vlanId.value || '1'
+    const mgmt = `vlan ${vlan}`
     const service = servicePort.value
     const lines = []
 
