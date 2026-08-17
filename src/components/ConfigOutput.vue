@@ -16,7 +16,7 @@
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
-          Save .txt
+          Export .{{ ext }}
         </button>
         <button class="small-btn copy-btn" :class="{ copied }" @click="copyTab()">
           <svg
@@ -49,7 +49,7 @@
 
     <div class="tab-row">
       <button
-        v-for="(_, tab, i) in store.configTabs"
+        v-for="(_, tab) in store.configTabs"
         :key="tab"
         class="tab"
         :class="{ active: activeTab === tab }"
@@ -71,12 +71,14 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useConfigStore } from '@/stores/configStore'
 
 const store = useConfigStore()
 const activeTab = ref('')
 const copied = ref(false)
+
+const ext = computed(() => (store.brand === 'cisco' ? 'cfg' : 'rsc'))
 
 watch(
   () => store.configTabs,
@@ -107,14 +109,13 @@ function copyTab() {
 }
 
 function downloadConfig() {
-  const all = Object.entries(store.configTabs)
-    .map(([tab, lines]) => `; ===== ${tab} =====\n` + lines.join('\n'))
-    .join('\n\n')
-  const blob = new Blob([all], { type: 'text/plain' })
+  const lines = store.configTabs[activeTab.value] || []
+  const content = lines.join('\n')
+  const blob = new Blob([content], { type: 'text/plain' })
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
-  a.download = `${store.currentModel.id}-config.txt`
+  a.download = `${store.hostname || store.currentModel.id}-config.${ext.value}`
   a.click()
   URL.revokeObjectURL(url)
 }

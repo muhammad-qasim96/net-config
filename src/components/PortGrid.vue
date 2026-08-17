@@ -33,7 +33,7 @@
         <span class="dot uplink"></span> Uplink / trunk
       </span>
       <span class="legend-item count">
-        {{ store.selectedPorts.length }} / {{ store.accessPorts.length }} selected
+        {{ store.selectedPorts.length }} / {{ store.currentModel.ports.length }} selected
       </span>
     </div>
   </section>

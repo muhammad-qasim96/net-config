@@ -9,7 +9,7 @@
   --border2: #2A3F60;
   --text: #E2EAF4;
   --text2: #7A93B8;
-  --text3: #4A6280;
+  --text3: #6B8AAF;
   --accent: #00E5A0;
   --accent2: #00B87A;
   --blue: #3B82F6;
@@ -248,10 +248,11 @@ select option { background: var(--bg2); }
   position: relative;
   transition: all 0.12s;
 }
-.port-chip:hover:not(.uplink) { border-color: var(--border2); background: var(--bg3); }
+.port-chip:hover { border-color: var(--border2); background: var(--bg3); }
 .port-chip.selected { background: rgba(59,130,246,0.1); border-color: var(--blue); }
-.port-chip.uplink { background: rgba(245,158,11,0.07); border-color: rgba(245,158,11,0.4); cursor: default; }
-.port-chip.uplink.selected { background: rgba(245,158,11,0.15); }
+.port-chip.uplink { background: rgba(245,158,11,0.07); border-color: rgba(245,158,11,0.4); cursor: pointer; }
+.port-chip.uplink:hover { border-color: var(--orange); background: rgba(245,158,11,0.12); }
+.port-chip.uplink.selected { background: rgba(245,158,11,0.22); border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange); }
 .port-name { font-size: 10px; font-family: var(--font-mono); color: var(--text2); }
 .port-chip.selected .port-name { color: var(--blue); }
 .port-chip.uplink .port-name { color: var(--orange); }

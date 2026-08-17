@@ -63,14 +63,6 @@ export const DEVICES = {
       ],
       uplinks: ['Te1/1', 'Te1/2', 'Te1/3', 'Te1/4'],
       mgmtIface: 'Vlan1'
-    },
-    {
-      id: 'isr',
-      name: 'ISR Router',
-      desc: '4x GigabitEthernet routed ports',
-      ports: ['Gi0/0', 'Gi0/1', 'Gi0/2', 'Gi0/3'],
-      uplinks: ['Gi0/0'],
-      mgmtIface: 'Gi0/0'
     }
   ],
   mikrotik: [
@@ -79,21 +71,21 @@ export const DEVICES = {
       name: 'RB260GS',
       desc: '5x GigabitEthernet',
       ports: ['ether1', 'ether2', 'ether3', 'ether4', 'ether5'],
-      uplinks: ['']
+      uplinks: []
     },
     {
       id: 'rb750',
       name: 'hEX (RB750Gr3)',
       desc: '5x GigabitEthernet',
       ports: ['ether1', 'ether2', 'ether3', 'ether4', 'ether5'],
-      uplinks: ['']
+      uplinks: []
     },
     {
       id: 'rb951',
       name: 'hAP (RB951Ui)',
       desc: '5x FastEthernet + wireless',
       ports: ['ether1', 'ether2', 'ether3', 'ether4', 'ether5'],
-      uplinks: ['']
+      uplinks: []
     },
     {
       id: 'crs326',
@@ -104,7 +96,7 @@ export const DEVICES = {
         'sfp-sfpplus1',
         'sfp-sfpplus2'
       ],
-      uplinks: ['']
+      uplinks: ['sfp-sfpplus1', 'sfp-sfpplus2']
     },
     {
       id: 'crs328',
@@ -117,14 +109,14 @@ export const DEVICES = {
         'sfp-sfpplus3',
         'sfp-sfpplus4'
       ],
-      uplinks: ['']
+      uplinks: ['sfp-sfpplus1', 'sfp-sfpplus2', 'sfp-sfpplus3', 'sfp-sfpplus4']
     },
     {
       id: 'rb4011',
       name: 'RB4011',
       desc: '10x GigabitEthernet + 1x SFP+',
       ports: [...Array.from({ length: 10 }, (_, i) => `ether${i + 1}`), 'sfp-sfpplus1'],
-      uplinks: ['']
+      uplinks: ['sfp-sfpplus1']
     }
   ]
 }

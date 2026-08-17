@@ -54,14 +54,13 @@ export const useConfigStore = defineStore('config', () => {
 
   // ── Port helpers ──────────────────────────────────────
   function togglePort(port) {
-    if (currentModel.value.uplinks.includes(port)) return
     const idx = selectedPorts.value.indexOf(port)
     if (idx >= 0) selectedPorts.value.splice(idx, 1)
     else selectedPorts.value.push(port)
   }
 
   function selectAll() {
-    selectedPorts.value = [...accessPorts.value]
+    selectedPorts.value = [...currentModel.value.ports]
   }
 
   function clearAll() {
@@ -79,14 +78,57 @@ export const useConfigStore = defineStore('config', () => {
   // ── Validation ────────────────────────────────────────
   const errors = ref([])
 
+  function isValidIPv4(v) {
+    const ipRe = /^(\d{1,3}\.){3}\d{1,3}$/
+    return ipRe.test(v) && v.split('.').every((n) => +n >= 0 && +n <= 255)
+  }
+
+  function isValidSubnetMask(m) {
+    if (!isValidIPv4(m)) return false
+    const octets = m.split('.').map(Number)
+    const bin = octets.map((o) => o.toString(2).padStart(8, '0')).join('')
+    return /^1+0*$/.test(bin) && bin.includes('1')
+  }
+
+  function isSameSubnet(ipStr, gwStr, maskStr) {
+    if (!isValidIPv4(ipStr) || !isValidIPv4(gwStr) || !isValidSubnetMask(maskStr)) return true
+    const ipOctets = ipStr.split('.').map(Number)
+    const gwOctets = gwStr.split('.').map(Number)
+    const maskOctets = maskStr.split('.').map(Number)
+    for (let i = 0; i < 4; i++) {
+      if ((ipOctets[i] & maskOctets[i]) !== (gwOctets[i] & maskOctets[i])) {
+        return false
+      }
+    }
+    return true
+  }
+
+  function isValidVlan(v) {
+    if (!v) return true
+    const n = Number(v)
+    return Number.isInteger(n) && n >= 1 && n <= 4094
+  }
+
   function validate() {
     errors.value = []
-    const ipRe = /^(\d{1,3}\.){3}\d{1,3}$/
-    const validIP = (v) => ipRe.test(v) && v.split('.').every((n) => +n <= 255)
 
-    if (!validIP(ip.value)) errors.value.push('Enter a valid IP address.')
-    if (!validIP(mask.value)) errors.value.push('Enter a valid subnet mask.')
-    if (!validIP(gateway.value)) errors.value.push('Enter a valid default gateway.')
+    if (!isValidIPv4(ip.value)) errors.value.push('Enter a valid IP address.')
+    if (!isValidSubnetMask(mask.value)) errors.value.push('Enter a valid contiguous subnet mask.')
+    if (!isValidIPv4(gateway.value)) errors.value.push('Enter a valid default gateway.')
+    if (dns.value && !isValidIPv4(dns.value)) errors.value.push('Enter a valid DNS server IP address.')
+
+    if (isValidIPv4(ip.value) && isValidIPv4(gateway.value) && isValidSubnetMask(mask.value)) {
+      if (!isSameSubnet(ip.value, gateway.value, mask.value)) {
+        errors.value.push('IP address and Default Gateway must be in the same subnet.')
+      }
+    }
+
+    if (brand.value === 'cisco') {
+      if (!isValidVlan(vlanId.value)) {
+        errors.value.push('VLAN ID must be an integer between 1 and 4094.')
+      }
+    }
+
     if (selectedPorts.value.length === 0) errors.value.push('Select at least one port.')
 
     return errors.value.length === 0
@@ -116,12 +158,12 @@ export const useConfigStore = defineStore('config', () => {
   function collapseRanges(ports) {
     const groups = {}
     ports.forEach((p) => {
-      const m = p.match(/^(.+?)(\d+)$/)
+      const m = p.match(/^(.+\/)(\d+)$/) || p.match(/^([a-zA-Z]+)(\d+)$/)
       if (!m) return
       ;(groups[m[1]] = groups[m[1]] || []).push({ n: +m[2], full: p })
     })
     const out = []
-    Object.entries(groups).forEach(([prefix, items]) => {
+    Object.entries(groups).forEach(([_, items]) => {
       items.sort((a, b) => a.n - b.n)
       let start = items[0],
         prev = items[0]
@@ -129,11 +171,11 @@ export const useConfigStore = defineStore('config', () => {
         if (items[i].n === prev.n + 1) {
           prev = items[i]
         } else {
-          out.push(start === prev ? start.full : `${start.full} - ${prefix}${prev.n}`)
+          out.push(start === prev ? start.full : `${start.full} - ${prev.n}`)
           start = prev = items[i]
         }
       }
-      out.push(start === prev ? start.full : `${start.full} - ${prefix}${prev.n}`)
+      out.push(start === prev ? start.full : `${start.full} - ${prev.n}`)
     })
     return out.length ? out : ports
   }
@@ -145,70 +187,76 @@ export const useConfigStore = defineStore('config', () => {
     const service = servicePort.value
     const lines = []
 
-    lines.push('! ===== Cisco Configuration =====')
     lines.push('configure terminal')
     if (hostname.value) lines.push(`hostname ${hostname.value}`)
     if (password.value) lines.push(`enable secret ${password.value}`)
-    lines.push('!')
 
     if (vlan !== '1') {
-      lines.push('! Create VLAN')
       lines.push(`vlan ${vlan}`)
       lines.push(`  name VLAN_${vlan}`)
-      lines.push(`exit`)
-      lines.push('!')
+      lines.push('exit')
     }
 
-    if (selectedPorts.value.length > 0) {
-      const ranges = collapseRanges(selectedPorts.value)
-      lines.push(`! Access ports — protected, VLAN ${vlan}`)
+    // Access ports
+    const accessPortsToConfig = selectedPorts.value.filter(
+      (p) => !model.uplinks.includes(p) && p !== service
+    )
+    if (accessPortsToConfig.length > 0) {
+      const ranges = collapseRanges(accessPortsToConfig)
       ranges.forEach((r) => {
-        lines.push(`interface range ${r}`)
-        lines.push(`  switchport mode access`)
+        const cmd = r.includes(' - ') ? `interface range ${r}` : `interface ${r}`
+        lines.push(cmd)
+        lines.push('  switchport mode access')
         lines.push(`  switchport access vlan ${vlan}`)
-        if (portsProtected.value) lines.push(`  switchport protected`)
-        lines.push(`  no shutdown`)
-        lines.push(`exit`)
+        if (portsProtected.value) lines.push('  switchport protected')
+        lines.push('  no shutdown')
+        lines.push('exit')
       })
-      lines.push('!')
+    }
+
+    // Uplink / Trunk ports
+    const uplinkPortsToConfig = selectedPorts.value.filter(
+      (p) => model.uplinks.includes(p) && p !== service
+    )
+    if (uplinkPortsToConfig.length > 0) {
+      const ranges = collapseRanges(uplinkPortsToConfig)
+      ranges.forEach((r) => {
+        const cmd = r.includes(' - ') ? `interface range ${r}` : `interface ${r}`
+        lines.push(cmd)
+        lines.push('  switchport mode trunk')
+        lines.push('  no shutdown')
+        lines.push('exit')
+      })
     }
 
     if (service) {
-      lines.push('! Service port — access mode, not protected')
       lines.push(`interface ${service}`)
-      lines.push(`  switchport mode access`)
-      lines.push(`  no switchport protected`)
-      lines.push(`  no shutdown`)
-      lines.push(`exit`)
-      lines.push('!')
+      lines.push('  switchport mode access')
+      lines.push('  no switchport protected')
+      lines.push('  no shutdown')
+      lines.push('exit')
     }
 
-    lines.push('! Management interface')
     lines.push(`interface ${mgmt}`)
     lines.push(`  ip address ${ip.value} ${mask.value}`)
-    lines.push(`  no shutdown`)
-    lines.push(`exit`)
-    lines.push('!')
+    lines.push('  no shutdown')
+    lines.push('exit')
     lines.push(`ip default-gateway ${gateway.value}`)
     if (dns.value) lines.push(`ip name-server ${dns.value}`)
-    lines.push('!')
-    lines.push('! Console and VTY access')
     lines.push('line console 0')
-    lines.push('  password cisco')
+    lines.push(`  password ${password.value || 'cisco'}`)
     lines.push('  login')
     lines.push('exit')
     lines.push('line vty 0 4')
-    lines.push('  password cisco')
+    lines.push(`  password ${password.value || 'cisco'}`)
     lines.push('  login')
     lines.push('exit')
-    lines.push('!')
     lines.push('end')
     lines.push('write memory')
 
     return {
       'Main config': lines,
       Verify: [
-        '! ===== Verification =====',
         'show vlan brief',
         `show interface ${mgmt}`,
         'show interfaces status',
@@ -223,31 +271,24 @@ export const useConfigStore = defineStore('config', () => {
     const service = mtServicePort.value
     const lines = []
 
-    // lines.push('# ===== MikroTik RouterOS Configuration =====')
     if (hostname.value) lines.push(`/system identity set name=${hostname.value}`)
     if (password.value) lines.push(`/user set [find name=admin] password="${password.value}"`)
 
-    lines.push('')
-    // lines.push('# Create bridge')
     lines.push(
       `/interface bridge add name=${bridge} fast-forward=${useFastFwd.value ? 'yes' : 'no'}`
     )
 
-    lines.push('')
-    // lines.push('# Add access ports to bridge')
     if (service) {
-      // lines.push('# Service port — no horizon')
       lines.push(`/interface bridge port add bridge=${bridge} interface=${service} horizon=none`)
     }
     selectedPorts.value
       .filter((p) => p !== service)
       .forEach((p) => {
-        const horizon = useHorizon.value ? 'horizon=1' : 'horizon=none'
+        const isUl = currentModel.value.uplinks.includes(p)
+        const horizon = !isUl && useHorizon.value ? 'horizon=1' : 'horizon=none'
         lines.push(`/interface bridge port add bridge=${bridge} interface=${p} ${horizon}`)
       })
 
-    lines.push('')
-    // lines.push('# IP and routing')
     lines.push(`/ip address add address=${ip.value}/${cidr} interface=${bridge}`)
     lines.push(`/ip route add gateway=${gateway.value}`)
     if (dns.value) lines.push(`/ip dns set servers=${dns.value} allow-remote-requests=yes`)
@@ -255,7 +296,6 @@ export const useConfigStore = defineStore('config', () => {
     return {
       'Main config': lines,
       Verify: [
-        '# ===== Verification =====',
         '/interface bridge print',
         '/interface bridge port print',
         '/ip address print',
@@ -293,7 +333,7 @@ export const useConfigStore = defineStore('config', () => {
     clearAll,
     isSelected,
     isUplink,
-    generate,
-    mtServicePort
+    generate
   }
 })
+
