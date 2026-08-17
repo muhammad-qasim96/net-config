@@ -80,29 +80,53 @@ cmd /c npm run preview
 
 ---
 
-## 🚀 GitHub Pages Deployment Workflow
+## 🚀 Deployment Workflows
 
-NetConfig is configured for automated deployment to GitHub Pages using the `gh-pages` npm package.
+### Option A: Vercel Deployment (Root Domain - Recommended)
+When hosting on Vercel (`https://your-domain.vercel.app/`):
 
-### Configuration in `vite.config.js`
-Ensure the repository base URL path is specified in `vite.config.js`:
-```javascript
-export default defineConfig({
-  plugins: [vue()],
-  resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url))
-    }
-  },
-  base: '/net-config/' // Required for GitHub Pages subdirectory hosting
-})
-```
+1. **`vite.config.js` Base Path**:
+   ```javascript
+   export default defineConfig({
+     plugins: [vue()],
+     resolve: {
+       alias: {
+         '@': fileURLToPath(new URL('./src', import.meta.url))
+       }
+     },
+     base: '/' // Serves at root domain for Vercel
+   })
+   ```
 
-### Trigger Deployment
-Run the deploy script specified in `package.json`:
-```bash
-cmd /c npm run deploy
-```
+2. **SPA Rewrites (`vercel.json`)**:
+   ```json
+   {
+     "rewrites": [
+       {
+         "source": "/(.*)",
+         "destination": "/index.html"
+       }
+     ]
+   }
+   ```
 
-> [!NOTE]
-> `npm run deploy` automatically executes `npm run build` via its `predeploy` hook prior to publishing the `/dist` folder to the `gh-pages` branch.
+3. **Deploy on Vercel**:
+   - Connect repository `muhammad-qasim96/net-config` on [vercel.com](https://vercel.com).
+   - Vercel automatically runs `npm run build` and serves `/dist`.
+
+---
+
+### Option B: Switch Back to GitHub Pages (Subdirectory Hosting)
+If you ever want to switch back to GitHub Pages (`https://muhammad-qasim96.github.io/net-config/`):
+
+1. **Change `vite.config.js`**:
+   Change `base: '/'` back to `base: '/net-config/'`:
+   ```javascript
+   base: '/net-config/'
+   ```
+
+2. **Trigger Deployment**:
+   ```bash
+   cmd /c npm run deploy
+   ```
+   *(This builds `/dist` and publishes directly to the `gh-pages` branch).*

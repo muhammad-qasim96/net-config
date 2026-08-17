@@ -190,6 +190,8 @@
   },
   "active": "59cc8301c78dd676",
   "lastOpenFiles": [
+    "dist/assets/index-FD1to9Fu.js",
+    "vercel.json",
     "dist/assets/index-DmwA15Di.js",
     "dist/assets/index-DjFlcVNR.js",
     "dist/assets/index-DsPzWLKH.js",
@@ -207,7 +209,6 @@
     "docs/modules",
     "docs/Modules.md",
     "docs/Tasks.md",
-    "docs/Setup-Guide.md",
-    "docs"
+    "docs/Setup-Guide.md"
   ]
 }
