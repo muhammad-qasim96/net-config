@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "docs/Tasks.md",
+                "file": "GEMINI.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Tasks"
+              "title": "GEMINI"
             }
           }
         ]
@@ -99,7 +99,6 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "docs/Tasks.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +117,6 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "docs/Tasks.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +159,6 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "docs/Tasks.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -190,25 +187,29 @@
   },
   "active": "59cc8301c78dd676",
   "lastOpenFiles": [
-    "dist/assets/index-FD1to9Fu.js",
-    "vercel.json",
-    "dist/assets/index-DmwA15Di.js",
-    "dist/assets/index-DjFlcVNR.js",
-    "dist/assets/index-DsPzWLKH.js",
-    "dist/assets/index-gFfsjXBe.js",
-    "docs/Index.md",
-    "dist/assets/index-Bpi6NAjA.js",
-    "dist/assets/index-DXocWlgi.css",
-    "docs/Architecture.md",
-    "dist/assets/index-BEa47Bbe.js",
-    "dist/assets/index-DqVJGk42.css",
-    "GEMINI.md",
+    "dist/assets/index-DAjyavZm.js",
+    "dist/assets/index-PTOKOCYB.js",
+    "dist/assets/index-CgVwLTF2.js",
+    "dist/assets/index-C_I4M4ic.css",
+    "dist/assets/index-BtA_j4bf.js",
+    "dist/assets/index-r8aJnzKK.js",
+    "dist/assets/index-DiwaeSNW.css",
+    "dist/assets/index-BiFlZRyi.js",
+    "dist/assets/index-BqBnj8Bz.js",
     "docs/modules/UIComponents.md",
-    "docs/modules/DevicesData.md",
+    "dist/assets/index-CFu3WHso.js",
+    "dist/assets/index-FD1to9Fu.js",
+    "docs/Index.md",
+    "GEMINI.md",
+    "docs/Setup-Guide.md",
+    "docs/Architecture.md",
+    "node_modules/rollup/README.md",
+    "CONTRIBUTING.md",
+    "node_modules/@rollup/rollup-win32-x64-msvc/README.md",
+    "node_modules/@vue/compiler-ssr/README.md",
     "docs/modules/ConfigStore.md",
-    "docs/modules",
-    "docs/Modules.md",
     "docs/Tasks.md",
-    "docs/Setup-Guide.md"
+    "docs/modules/DevicesData.md",
+    "docs/Modules.md"
   ]
 }

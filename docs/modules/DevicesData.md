@@ -10,7 +10,7 @@ aliases:
   - devices.js
 created: 2026-08-17
 status: active
-last_updated: 2026-08-17
+last_updated: 2026-08-20
 ---
 
 # 🔌 Module: `devices.js` (Hardware Specification Catalog)
@@ -45,6 +45,7 @@ Every device object in `DEVICES[brand]` adheres to the following structural sche
 | `c3560` | Catalyst 3560 | 24x GigabitEthernet + 4x SFP | 28 | `Gi0/25` to `Gi0/28` | `Vlan1` |
 | `c3750` | Catalyst 3750 | 48x GigabitEthernet + 4x SFP | 52 | `Gi1/1/1` to `Gi1/1/4` | `Vlan1` |
 | `c4500` | Catalyst 4500 | 48x GigabitEthernet + 4x 10G | 52 | `Te1/1` to `Te1/4` | `Vlan1` |
+| `c4500x32` | Catalyst 4500-X (32P) | 32x 10G/1G SFP+/SFP (3-tier) | 32 | `GigabitEthernet1/1/29` to `32` | `Vlan1` |
 
 ### Code Implementation Example (Cisco Catalyst 2960X)
 ```javascript
@@ -71,8 +72,6 @@ Every device object in `DEVICES[brand]` adheres to the following structural sche
 | ID | Model Name | Description | Port Count | Uplink Ports |
 | :--- | :--- | :--- | :--- | :--- |
 | `rb260` | RB260GS | 5x GigabitEthernet | 5 | None |
-| `rb750` | hEX (RB750Gr3) | 5x GigabitEthernet | 5 | None |
-| `rb951` | hAP (RB951Ui) | 5x FastEthernet + wireless | 5 | None |
 | `crs326` | CRS326-24G | 24x GigabitEthernet + 2x SFP+ | 26 | `sfp-sfpplus1`, `sfp-sfpplus2` |
 | `crs328` | CRS328-24P | 24x PoE GigabitEthernet + 4x SFP+ | 28 | `sfp-sfpplus1` to `sfp-sfpplus4` |
 | `rb4011` | RB4011 | 10x GigabitEthernet + 1x SFP+ | 11 | `sfp-sfpplus1` |

@@ -6,6 +6,7 @@
 
 ## 2. Automatic Documentation Sync on Code Changes
 Whenever you modify, add, or delete project files:
+- **Version Numbering:** Every time any change is made to the codebase, bump the project version to a proper semantic version number across `package.json`, UI badges (`src/views/HomeView.vue`), and relevant documentation.
 - **Task Tracking ([[Tasks]]):** Check off completed items (`- [x]`) and add any necessary follow-up tasks under the appropriate section.
 - **System Architecture ([[Architecture]]):** Update data flows, component relationships, endpoints, or network layouts impacted by the change.
 - **Module Docs ([[Modules]] / `/docs/modules/`):** If a new function, API route, or component is introduced, create or update its corresponding note.

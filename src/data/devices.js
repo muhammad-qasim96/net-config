@@ -63,6 +63,19 @@ export const DEVICES = {
       ],
       uplinks: ['Te1/1', 'Te1/2', 'Te1/3', 'Te1/4'],
       mgmtIface: 'Vlan1'
+    },
+    {
+      id: 'c4500x32',
+      name: 'Catalyst 4500-X (32P)',
+      desc: '32x 10G/1G SFP+/SFP (3-tier GigabitEthernet1/1/x)',
+      ports: Array.from({ length: 32 }, (_, i) => `GigabitEthernet1/1/${i + 1}`),
+      uplinks: [
+        'GigabitEthernet1/1/29',
+        'GigabitEthernet1/1/30',
+        'GigabitEthernet1/1/31',
+        'GigabitEthernet1/1/32'
+      ],
+      mgmtIface: 'Vlan1'
     }
   ],
   mikrotik: [
@@ -70,20 +83,6 @@ export const DEVICES = {
       id: 'rb260',
       name: 'RB260GS',
       desc: '5x GigabitEthernet',
-      ports: ['ether1', 'ether2', 'ether3', 'ether4', 'ether5'],
-      uplinks: []
-    },
-    {
-      id: 'rb750',
-      name: 'hEX (RB750Gr3)',
-      desc: '5x GigabitEthernet',
-      ports: ['ether1', 'ether2', 'ether3', 'ether4', 'ether5'],
-      uplinks: []
-    },
-    {
-      id: 'rb951',
-      name: 'hAP (RB951Ui)',
-      desc: '5x FastEthernet + wireless',
       ports: ['ether1', 'ether2', 'ether3', 'ether4', 'ether5'],
       uplinks: []
     },

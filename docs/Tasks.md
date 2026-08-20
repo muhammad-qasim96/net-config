@@ -9,7 +9,7 @@ aliases:
   - Task List
 created: 2026-08-17
 status: active
-last_updated: 2026-08-17
+last_updated: 2026-08-20
 ---
 
 # 📋 Tasks & Implementation Roadmap
@@ -20,8 +20,14 @@ Return to [[Index]] | View Architecture [[Architecture]] | Module Docs [[Modules
 
 ---
 
-## 🟢 Completed Milestones (v1.0 Core Release)
+## 🟢 Completed Milestones (v1.3 Release)
 
+- [x] **Cisco Catalyst 4500-X 32P Addition (v1.3.0)**
+  - [x] Add Cisco Catalyst 4500-X 32-port model with 3-tier interface naming (`GigabitEthernet1/1/1` – `32`) and uplinks to `devices.js`.
+  - [x] Update documentation in `DevicesData.md`.
+- [x] **Device Catalog Optimization (v1.2.0)**
+  - [x] Remove legacy router/wireless devices from MikroTik catalog (`hEX (RB750Gr3)` and `hAP (RB951Ui)`).
+  - [x] Integrate version synchronization rule into `GEMINI.md`.
 - [x] **Core SPA Architecture Setup**
   - [x] Vue 3 + Pinia + Vue Router scaffold initialization.
   - [x] Custom dark theme palette (`#0A0F1E` background, `#00E5A0` accent, `#3B82F6` selection).
@@ -63,11 +69,11 @@ Return to [[Index]] | View Architecture [[Architecture]] | Module Docs [[Modules
 
 ## 🟡 High-Priority Backlog & Planned Enhancements (v2.0 Pro)
 
-- [ ] **Interactive Visual Switch Rack (1U / 2U Hardware Visualizer)**
-  - [ ] Build `SwitchRackView.vue` with realistic dark brushed metal panel texture, mounting ears, LEDs, and dual-row RJ45 stacked jacks.
-  - [ ] Add SFP / SFP+ cage slots with metallic latch handles.
-  - [ ] Support drag-box selection and `Shift`+click range selection on the rack canvas.
-  - [ ] Add hover tooltips displaying port speed, mode, VLAN, and link status.
+- [x] **Modern Developer Studio UI Overhaul (UI/UX Pro Max)**
+  - [x] Refine midnight slate palette (`#0A0F1D`, `#11192C`, `#1E2D4A`) with WCAG AA compliance.
+  - [x] Add input field SVG icons and Show/Hide password toggle button.
+  - [x] Enhance port chips with amber uplink tags (`UL`), blue selection glow, and batch selection (`All`, `Access`, `Uplinks`, `None`).
+  - [x] Implement macOS-style terminal chrome with line numbers gutter and ripple copy button.
 - [ ] **Floating Quick-Assign Action Toolbar**
   - [ ] Build `PortQuickToolbar.vue` floating bar over rack view when 1+ ports are selected.
   - [ ] Fast toggle for Access/Trunk mode, VLAN ID input, Protected mode, and Enable/Shutdown.

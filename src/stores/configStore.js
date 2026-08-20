@@ -63,6 +63,16 @@ export const useConfigStore = defineStore('config', () => {
     selectedPorts.value = [...currentModel.value.ports]
   }
 
+  function selectAccessOnly() {
+    selectedPorts.value = [...accessPorts.value]
+  }
+
+  function selectUplinksOnly() {
+    selectedPorts.value = currentModel.value.ports.filter((p) =>
+      currentModel.value.uplinks.includes(p)
+    )
+  }
+
   function clearAll() {
     selectedPorts.value = []
   }
@@ -330,6 +340,8 @@ export const useConfigStore = defineStore('config', () => {
     hasConfig,
     togglePort,
     selectAll,
+    selectAccessOnly,
+    selectUplinksOnly,
     clearAll,
     isSelected,
     isUplink,

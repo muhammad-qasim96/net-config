@@ -77,15 +77,13 @@ graph TD
 
 ---
 
-## ⚡ Interactive Components Deep-Dive
-
 ### 6. `PortGrid.vue` (Interactive Port Matrix)
 * **File**: `src/components/PortGrid.vue`
 * **Role**: Renders an interactive matrix of ethernet port chips (`.port-chip`).
 * **Features**:
-  * Visual distinction for access ports vs uplink ports (`.uplink` badge).
-  * Selection controls (`All` / `None` buttons).
-  * Real-time selection count (`selectedPorts.length / accessPorts.length`).
+  * Visual distinction for access ports vs uplink ports (`.uplink` badge with amber glow).
+  * Quick batch selection controls (`All`, `Access`, `Uplinks`, `None`).
+  * Real-time selection count (`selectedPorts.length / totalPorts.length`).
   * Short name formatting helper (`shortName(port)`):
     ```javascript
     function shortName(port) {
@@ -99,43 +97,11 @@ graph TD
 
 ---
 
-### 7. `ConfigOutput.vue` (Syntax-Highlighted CLI Terminal)
+### 7. `ConfigOutput.vue` (Modern Developer Terminal Window)
 * **File**: `src/components/ConfigOutput.vue`
-* **Role**: Tabbed terminal container displaying generated CLI script output (`Main config`, `Verify`).
-
-#### Syntax Highlighting Classifier (`lineClass`)
-```javascript
-function lineClass(line) {
-  if (line.startsWith('!') || line.startsWith('#')) return 'line-comment'
-  if (/^(configure terminal|end|exit|write memory)/.test(line.trim())) return 'line-keyword'
-  if (/^(interface|hostname|ip |\/ip |\/interface|\/system|\/user)/.test(line.trim())) return 'line-cmd'
-  if (/^(line (vty|console))/.test(line.trim())) return 'line-cmd'
-  if (/^vlan \d+/.test(line.trim())) return 'line-cmd'
-  if (/^\s+(switchport|spanning-tree|no |description|password|login|name )/.test(line)) return 'line-sub'
-  return ''
-}
-```
-
-#### Clipboard Copy & TXT File Download
-```javascript
-function copyTab() {
-  const lines = store.configTabs[activeTab.value] || []
-  navigator.clipboard.writeText(lines.join('\n')).then(() => {
-    copied.value = true
-    setTimeout(() => (copied.value = false), 2000)
-  })
-}
-
-function downloadConfig() {
-  const all = Object.entries(store.configTabs)
-    .map(([tab, lines]) => `; ===== ${tab} =====\n` + lines.join('\n'))
-    .join('\n\n')
-  const blob = new Blob([all], { type: 'text/plain' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = `${store.currentModel.id}-config.txt`
-  a.click()
-  URL.revokeObjectURL(url)
-}
-```
+* **Role**: Tabbed developer terminal container displaying generated CLI script output (`Main config`, `Verify`).
+* **Features**:
+  * Window chrome header with macOS-style control dots (🔴 🟡 🟢).
+  * Line number gutter (`.gutter`) for accurate command referencing.
+  * Vendor-native file export (`.cfg` for Cisco Catalyst, `.rsc` for MikroTik RouterOS).
+  * Instant clipboard copy with animated visual state confirmation (`Copied!`).

@@ -1,62 +1,85 @@
 <template>
-  <div class="page">
-    <aside class="sidebar">
-      <div class="logo">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-          <rect width="28" height="28" rx="6" fill="#00E5A0" />
-          <path
-            d="M7 14h14M14 7v14M7 9l3 3-3 3M21 9l-3 3 3 3"
-            stroke="#0A0F1E"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-        <span class="logo-text">NetConfig</span>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <div class="logo-wrapper">
+          <div class="logo-mark">
+            <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+              <rect width="28" height="28" rx="6" fill="#00E5A0" />
+              <path
+                d="M7 14h14M14 7v14M7 9l3 3-3 3M21 9l-3 3 3 3"
+                stroke="#0A0F1D"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="app-name">NetConfig</span>
+            <span class="app-tag">Studio</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main Navigation">
+          <a class="nav-link active" href="#" aria-current="page">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <path d="M8 21h8M12 17v4" />
+            </svg>
+            <span>Config Generator</span>
+          </a>
+          <a class="nav-link disabled" href="#" title="Preset profiles (coming soon)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+              <polyline points="17 21 17 13 7 13 7 21" />
+              <polyline points="7 3 7 8 15 8" />
+            </svg>
+            <span>Saved Profiles</span>
+            <span class="soon-badge">Soon</span>
+          </a>
+        </nav>
       </div>
-      <nav class="nav">
-        <a class="nav-item active" href="#">
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <rect x="2" y="3" width="20" height="14" rx="2" />
-            <path d="M8 21h8M12 17v4" />
-          </svg>
-          Generator
-        </a>
-        <a class="nav-item disabled" href="#">
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-            <polyline points="14 2 14 8 20 8" />
-          </svg>
-          Saved configs
-        </a>
-      </nav>
-      <div class="sidebar-footer">
-        <span class="version-badge">v1.1.1</span>
+
+      <div class="sidebar-bottom">
+        <div class="status-indicator">
+          <span class="status-dot"></span>
+          <span class="status-label">Engine Ready</span>
+        </div>
+        <span class="version-tag mono">v1.3.0</span>
       </div>
     </aside>
 
-    <main class="main">
-      <header class="page-header">
-        <h1 class="page-title">Config Generator</h1>
-        <p class="page-sub">Select your device, enter network details, get paste-ready commands.</p>
+    <!-- Main Workspace -->
+    <main class="app-main">
+      <header class="main-header">
+        <div class="header-info">
+          <div class="breadcrumb mono">
+            <span>NetConfig</span>
+            <span class="sep">/</span>
+            <span class="platform">{{ store.brand === 'cisco' ? 'Cisco IOS' : 'MikroTik' }}</span>
+            <span class="sep">/</span>
+            <span class="model">{{ store.currentModel?.name || '' }}</span>
+          </div>
+          <h1 class="page-heading">Network Device CLI Generator</h1>
+          <p class="page-sub">
+            Assemble interface configurations, port protection matrices, and management SVI parameters into paste-ready scripts.
+          </p>
+        </div>
+
+        <div class="header-badge-wrap">
+          <span class="platform-badge" :class="store.brand">
+            <span class="badge-dot"></span>
+            {{ store.brand === 'cisco' ? 'Cisco Catalyst' : 'MikroTik RouterOS' }}
+          </span>
+        </div>
       </header>
 
-      <div class="content">
-        <div class="left-col">
+      <!-- 2-Column Content Grid -->
+      <div class="main-grid">
+        <!-- Left Column: Inputs & Parameters -->
+        <div class="grid-column form-column">
           <BrandSelector />
           <ModelSelector />
           <NetworkForm />
@@ -64,40 +87,39 @@
           <MikrotikOptions v-else />
         </div>
 
-        <div class="right-col">
+        <!-- Right Column: Port Matrix & Output -->
+        <div class="grid-column output-column">
           <PortGrid />
-          <div v-if="store.errors.length" class="error-box">
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <circle cx="12" cy="12" r="10" />
-              <line x1="12" y1="8" x2="12" y2="12" />
-              <line x1="12" y1="16" x2="12.01" y2="16" />
-            </svg>
-            <div>
-              <div v-for="e in store.errors" :key="e">{{ e }}</div>
+
+          <!-- Validation Error Box -->
+          <transition name="slide-fade">
+            <div v-if="store.errors.length" class="validation-alert" role="alert" aria-live="assertive">
+              <svg class="alert-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <div class="alert-body">
+                <div class="alert-title">Configuration Incomplete</div>
+                <ul class="alert-items">
+                  <li v-for="e in store.errors" :key="e">{{ e }}</li>
+                </ul>
+              </div>
             </div>
-          </div>
-          <button class="generate-btn" @click="store.generate()">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <polyline points="4 17 10 11 4 5" />
-              <line x1="12" y1="19" x2="20" y2="19" />
+          </transition>
+
+          <!-- Primary Generate Action Button -->
+          <button type="button" class="generate-btn" @click="store.generate()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
             </svg>
-            Generate configuration
+            <span>Generate Configuration</span>
           </button>
-          <ConfigOutput v-if="store.hasConfig" />
+
+          <!-- Output Terminal Component -->
+          <transition name="fade">
+            <ConfigOutput v-if="store.hasConfig" />
+          </transition>
         </div>
       </div>
     </main>
