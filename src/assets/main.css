@@ -656,6 +656,39 @@ html, body {
   color: var(--text-primary);
 }
 
+/* ── Wireless Spec Grid (RB912) ─────────────────────────────────── */
+.wireless-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.w-badge {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+}
+
+.w-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.w-val {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
 /* ── Port Grid Component ────────────────────────────────────────── */
 .port-card {
   padding: 16px;

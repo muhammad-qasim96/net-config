@@ -87,6 +87,13 @@ export const DEVICES = {
       uplinks: []
     },
     {
+      id: 'rb912',
+      name: 'RB912',
+      desc: '1x GigabitEthernet + 1x Wireless (wlan1)',
+      ports: ['ether1', 'wlan1'],
+      uplinks: []
+    },
+    {
       id: 'crs326',
       name: 'CRS326-24G',
       desc: '24x GigabitEthernet + 2x SFP+',

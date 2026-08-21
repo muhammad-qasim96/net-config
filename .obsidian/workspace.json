@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "GEMINI.md",
+                "file": "docs/modules/ConfigStore.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "GEMINI"
+              "title": "ConfigStore"
             }
           }
         ]
@@ -187,6 +187,9 @@
   },
   "active": "59cc8301c78dd676",
   "lastOpenFiles": [
+    "docs/Setup-Guide.md",
+    "GEMINI.md",
+    "CONTRIBUTING.md",
     "dist/assets/index-DAjyavZm.js",
     "dist/assets/index-PTOKOCYB.js",
     "dist/assets/index-CgVwLTF2.js",
@@ -198,13 +201,9 @@
     "dist/assets/index-BqBnj8Bz.js",
     "docs/modules/UIComponents.md",
     "dist/assets/index-CFu3WHso.js",
-    "dist/assets/index-FD1to9Fu.js",
     "docs/Index.md",
-    "GEMINI.md",
-    "docs/Setup-Guide.md",
     "docs/Architecture.md",
     "node_modules/rollup/README.md",
-    "CONTRIBUTING.md",
     "node_modules/@rollup/rollup-win32-x64-msvc/README.md",
     "node_modules/@vue/compiler-ssr/README.md",
     "docs/modules/ConfigStore.md",

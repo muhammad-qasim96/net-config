@@ -49,6 +49,10 @@ import { DEVICES } from '@/data/devices'
 | `mtServicePort` | `ref<string>` | `''` | MikroTik service port override |
 | `useHorizon` | `ref<boolean>` | `true` | MikroTik bridge port horizon isolation flag |
 | `useFastFwd` | `ref<boolean>` | `true` | MikroTik bridge fast-forward flag |
+| `wirelessRole` | `ref<string>` | `'sector'` | MikroTik RB912 wireless role (`'sector'` \| `'link'`) |
+| `wirelessLinkMode` | `ref<string>` | `'bridge'` | MikroTik RB912 PtP link mode (`'bridge'` \| `'station-wds'`) |
+| `wirelessFrequency`| `ref<string>` | `'5225'` | MikroTik RB912 wireless frequency (MHz) |
+| `wirelessScanList` | `ref<string>` | `'5000-6000'` | MikroTik RB912 wireless scan channel range |
 | `errors` | `ref<Array<string>>` | `[]` | Validation error messages list |
 | `configTabs` | `ref<Object>` | `{}` | Key-value map of generated CLI script tabs |
 
@@ -167,6 +171,76 @@ function generateCisco() {
       `show interface ${mgmt}`,
       'show interfaces status',
       `ping ${gateway.value}`
+    ]
+  }
+}
+```
+
+### 4. MikroTik RouterOS Configuration Synthesis (`generateMikroTik`)
+Handles standard switch/bridge deployments as well as dedicated **RB912 BaseBox** wireless link/sector script generation:
+
+```javascript
+function generateMikroTik() {
+  const cidr = maskToCIDR(mask.value)
+  const bridge = bridgeName.value || 'bridge1'
+  const service = mtServicePort.value
+  const lines = []
+
+  if (hostname.value) lines.push(`/system identity set name=${hostname.value}`)
+  if (password.value) lines.push(`/user set [find name=admin] password="${password.value}"`)
+
+  if (currentModel.value.id === 'rb912') {
+    lines.push('/interface wireless set wlan1 disabled=no')
+    lines.push(`/interface bridge add name=${bridge} fast-forward=no`)
+    lines.push(`/interface bridge port add bridge=${bridge} interface=ether1 horizon=none`)
+    lines.push(`/interface bridge port add bridge=${bridge} interface=wlan1 horizon=none`)
+
+    const freq = wirelessFrequency.value || '5225'
+    const scanList = wirelessScanList.value || '5000-6000'
+
+    if (wirelessRole.value === 'sector') {
+      lines.push(`/interface wireless set wlan1 disabled=no mode=ap-bridge band=5ghz-a/n channel-width=20mhz frequency=${freq} scan-list=${scanList} wireless-protocol=802.11 frequency-mode=superchannel ht-txchains=0,1 ht-rxchains=0,1 wds-mode=dynamic wds-default-bridge=${bridge}`)
+    } else {
+      const linkMode = wirelessLinkMode.value || 'bridge'
+      lines.push(`/interface wireless set wlan1 disabled=no mode=${linkMode} band=5ghz-a/n channel-width=20/40mhz-Ce frequency=${freq} scan-list=${scanList} wireless-protocol=nv2-nstreme frequency-mode=superchannel ht-txchains=0,1 ht-rxchains=0,1 wds-mode=dynamic wds-default-bridge=${bridge}`)
+    }
+
+    lines.push(`/ip address add address=${ip.value}/${cidr} interface=${bridge}`)
+    lines.push(`/ip route add gateway=${gateway.value}`)
+    if (dns.value) lines.push(`/ip dns set servers=${dns.value} allow-remote-requests=yes`)
+
+    return {
+      'Main config': lines,
+      Verify: [
+        '/interface wireless print',
+        '/interface bridge print',
+        '/interface bridge port print',
+        '/ip address print',
+        '/ip route print',
+        `/tool ping ${gateway.value} count=3`
+      ]
+    }
+  }
+
+  lines.push(`/interface bridge add name=${bridge} fast-forward=${useFastFwd.value ? 'yes' : 'no'}`)
+  if (service) lines.push(`/interface bridge port add bridge=${bridge} interface=${service} horizon=none`)
+  selectedPorts.value.filter((p) => p !== service).forEach((p) => {
+    const isUl = currentModel.value.uplinks.includes(p)
+    const horizon = !isUl && useHorizon.value ? 'horizon=1' : 'horizon=none'
+    lines.push(`/interface bridge port add bridge=${bridge} interface=${p} ${horizon}`)
+  })
+  lines.push(`/ip address add address=${ip.value}/${cidr} interface=${bridge}`)
+  lines.push(`/ip route add gateway=${gateway.value}`)
+  if (dns.value) lines.push(`/ip dns set servers=${dns.value} allow-remote-requests=yes`)
+
+  return {
+    'Main config': lines,
+    Verify: [
+      '/interface bridge print',
+      '/interface bridge port print',
+      '/ip address print',
+      '/ip route print',
+      `/tool ping ${gateway.value} count=3`
     ]
   }
 }

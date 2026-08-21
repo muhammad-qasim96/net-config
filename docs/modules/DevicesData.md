@@ -10,7 +10,7 @@ aliases:
   - devices.js
 created: 2026-08-17
 status: active
-last_updated: 2026-08-20
+last_updated: 2026-08-21
 ---
 
 # 🔌 Module: `devices.js` (Hardware Specification Catalog)
@@ -72,6 +72,7 @@ Every device object in `DEVICES[brand]` adheres to the following structural sche
 | ID | Model Name | Description | Port Count | Uplink Ports |
 | :--- | :--- | :--- | :--- | :--- |
 | `rb260` | RB260GS | 5x GigabitEthernet | 5 | None |
+| `rb912` | RB912 | 1x GigabitEthernet + 1x Wireless (wlan1) | 2 | None |
 | `crs326` | CRS326-24G | 24x GigabitEthernet + 2x SFP+ | 26 | `sfp-sfpplus1`, `sfp-sfpplus2` |
 | `crs328` | CRS328-24P | 24x PoE GigabitEthernet + 4x SFP+ | 28 | `sfp-sfpplus1` to `sfp-sfpplus4` |
 | `rb4011` | RB4011 | 10x GigabitEthernet + 1x SFP+ | 11 | `sfp-sfpplus1` |

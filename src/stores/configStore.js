@@ -36,6 +36,10 @@ export const useConfigStore = defineStore('config', () => {
   const mtServicePort = ref('')
   const useHorizon = ref(true)
   const useFastFwd = ref(true)
+  const wirelessRole = ref('sector') // 'sector' | 'link'
+  const wirelessLinkMode = ref('bridge') // 'bridge' | 'station-wds'
+  const wirelessFrequency = ref('5225')
+  const wirelessScanList = ref('5000-6000')
 
   // ── Watchers ──────────────────────────────────────────
   watch(brand, () => {
@@ -284,6 +288,48 @@ export const useConfigStore = defineStore('config', () => {
     if (hostname.value) lines.push(`/system identity set name=${hostname.value}`)
     if (password.value) lines.push(`/user set [find name=admin] password="${password.value}"`)
 
+    if (currentModel.value.id === 'rb912') {
+      // 1. Enable wireless interface
+      lines.push('/interface wireless set wlan1 disabled=no')
+
+      // 2. Configure Bridge
+      lines.push(`/interface bridge add name=${bridge} fast-forward=no`)
+      lines.push(`/interface bridge port add bridge=${bridge} interface=ether1 horizon=none`)
+      lines.push(`/interface bridge port add bridge=${bridge} interface=wlan1 horizon=none`)
+
+      // 3. Wireless Configuration
+      const freq = wirelessFrequency.value || '5225'
+      const scanList = wirelessScanList.value || '5000-6000'
+
+      if (wirelessRole.value === 'sector') {
+        lines.push(
+          `/interface wireless set wlan1 disabled=no mode=ap-bridge band=5ghz-a/n channel-width=20mhz frequency=${freq} scan-list=${scanList} wireless-protocol=802.11 frequency-mode=superchannel ht-txchains=0,1 ht-rxchains=0,1 wds-mode=dynamic wds-default-bridge=${bridge}`
+        )
+      } else {
+        const linkMode = wirelessLinkMode.value || 'bridge'
+        lines.push(
+          `/interface wireless set wlan1 disabled=no mode=${linkMode} band=5ghz-a/n channel-width=20/40mhz-Ce frequency=${freq} scan-list=${scanList} wireless-protocol=nv2-nstreme frequency-mode=superchannel ht-txchains=0,1 ht-rxchains=0,1 wds-mode=dynamic wds-default-bridge=${bridge}`
+        )
+      }
+
+      // 4. IP & Gateway & DNS
+      lines.push(`/ip address add address=${ip.value}/${cidr} interface=${bridge}`)
+      lines.push(`/ip route add gateway=${gateway.value}`)
+      if (dns.value) lines.push(`/ip dns set servers=${dns.value} allow-remote-requests=yes`)
+
+      return {
+        'Main config': lines,
+        Verify: [
+          '/interface wireless print',
+          '/interface bridge print',
+          '/interface bridge port print',
+          '/ip address print',
+          '/ip route print',
+          `/tool ping ${gateway.value} count=3`
+        ]
+      }
+    }
+
     lines.push(
       `/interface bridge add name=${bridge} fast-forward=${useFastFwd.value ? 'yes' : 'no'}`
     )
@@ -335,6 +381,10 @@ export const useConfigStore = defineStore('config', () => {
     mtServicePort,
     useHorizon,
     useFastFwd,
+    wirelessRole,
+    wirelessLinkMode,
+    wirelessFrequency,
+    wirelessScanList,
     errors,
     configTabs,
     hasConfig,

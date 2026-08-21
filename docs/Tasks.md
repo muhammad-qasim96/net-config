@@ -9,7 +9,7 @@ aliases:
   - Task List
 created: 2026-08-17
 status: active
-last_updated: 2026-08-20
+last_updated: 2026-08-21
 ---
 
 # 📋 Tasks & Implementation Roadmap
@@ -20,8 +20,13 @@ Return to [[Index]] | View Architecture [[Architecture]] | Module Docs [[Modules
 
 ---
 
-## 🟢 Completed Milestones (v1.3 Release)
+## 🟢 Completed Milestones (v1.4 Release)
 
+- [x] **MikroTik RB912 Wireless & Bridge Integration (v1.4.0)**
+  - [x] Add MikroTik RB912 (`1x ether1 + 1x wlan1`) model to `devices.js`.
+  - [x] Create dedicated conditional wireless parameters UI in `MikrotikOptions.vue` (Sector AP Bridge vs PtP Link Station-WDS / Bridge).
+  - [x] Implement RB912 wireless CLI script generation in `configStore.js`.
+  - [x] Update documentation in `DevicesData.md`, `ConfigStore.md`, and `Tasks.md`.
 - [x] **Cisco Catalyst 4500-X 32P Addition (v1.3.0)**
   - [x] Add Cisco Catalyst 4500-X 32-port model with 3-tier interface naming (`GigabitEthernet1/1/1` – `32`) and uplinks to `devices.js`.
   - [x] Update documentation in `DevicesData.md`.
