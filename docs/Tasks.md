@@ -22,6 +22,9 @@ Return to [[Index]] | View Architecture [[Architecture]] | Module Docs [[Modules
 
 ## 🟢 Completed Milestones (v1.4 Release)
 
+- [x] **Cisco Catalyst 4500-X 48P Model Upgrade (v1.4.2)**
+  - [x] Update Cisco Catalyst 4500-X model from 32P to 48P (`GigabitEthernet1/1/1` – `48`) with uplinks `GigabitEthernet1/1/45` – `48` in `devices.js`.
+  - [x] Update documentation in `DevicesData.md`.
 - [x] **Terminal Output Horizontal Scroll Isolation (v1.4.1)**
   - [x] Contain grid and page layout with `min-width: 0`, `minmax(0, 1fr)`, and `overflow-x: hidden`.
   - [x] Isolate horizontal scrolling to terminal `.code-area` with custom styled scrollbars.

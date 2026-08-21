@@ -47,7 +47,7 @@
           <span class="status-dot"></span>
           <span class="status-label">Engine Ready</span>
         </div>
-        <span class="version-tag mono">v1.4.1</span>
+        <span class="version-tag mono">v1.4.2</span>
       </div>
     </aside>
 

@@ -65,15 +65,15 @@ export const DEVICES = {
       mgmtIface: 'Vlan1'
     },
     {
-      id: 'c4500x32',
-      name: 'Catalyst 4500-X (32P)',
-      desc: '32x 10G/1G SFP+/SFP (3-tier GigabitEthernet1/1/x)',
-      ports: Array.from({ length: 32 }, (_, i) => `GigabitEthernet1/1/${i + 1}`),
+      id: 'c4500x48',
+      name: 'Catalyst 4500-X (48P)',
+      desc: '48x 10G/1G SFP+/SFP (3-tier GigabitEthernet1/1/x)',
+      ports: Array.from({ length: 48 }, (_, i) => `GigabitEthernet1/1/${i + 1}`),
       uplinks: [
-        'GigabitEthernet1/1/29',
-        'GigabitEthernet1/1/30',
-        'GigabitEthernet1/1/31',
-        'GigabitEthernet1/1/32'
+        'GigabitEthernet1/1/45',
+        'GigabitEthernet1/1/46',
+        'GigabitEthernet1/1/47',
+        'GigabitEthernet1/1/48'
       ],
       mgmtIface: 'Vlan1'
     }

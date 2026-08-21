@@ -45,7 +45,7 @@ Every device object in `DEVICES[brand]` adheres to the following structural sche
 | `c3560` | Catalyst 3560 | 24x GigabitEthernet + 4x SFP | 28 | `Gi0/25` to `Gi0/28` | `Vlan1` |
 | `c3750` | Catalyst 3750 | 48x GigabitEthernet + 4x SFP | 52 | `Gi1/1/1` to `Gi1/1/4` | `Vlan1` |
 | `c4500` | Catalyst 4500 | 48x GigabitEthernet + 4x 10G | 52 | `Te1/1` to `Te1/4` | `Vlan1` |
-| `c4500x32` | Catalyst 4500-X (32P) | 32x 10G/1G SFP+/SFP (3-tier) | 32 | `GigabitEthernet1/1/29` to `32` | `Vlan1` |
+| `c4500x48` | Catalyst 4500-X (48P) | 48x 10G/1G SFP+/SFP (3-tier) | 48 | `GigabitEthernet1/1/45` to `48` | `Vlan1` |
 
 ### Code Implementation Example (Cisco Catalyst 2960X)
 ```javascript
