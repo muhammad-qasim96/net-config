@@ -22,6 +22,9 @@ Return to [[Index]] | View Architecture [[Architecture]] | Module Docs [[Modules
 
 ## 🟢 Completed Milestones (v1.4 Release)
 
+- [x] **Terminal Output Horizontal Scroll Isolation (v1.4.1)**
+  - [x] Contain grid and page layout with `min-width: 0`, `minmax(0, 1fr)`, and `overflow-x: hidden`.
+  - [x] Isolate horizontal scrolling to terminal `.code-area` with custom styled scrollbars.
 - [x] **MikroTik RB912 Wireless & Bridge Integration (v1.4.0)**
   - [x] Add MikroTik RB912 (`1x ether1 + 1x wlan1`) model to `devices.js`.
   - [x] Create dedicated conditional wireless parameters UI in `MikrotikOptions.vue` (Sector AP Bridge vs PtP Link Station-WDS / Bridge).
