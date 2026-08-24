@@ -9,7 +9,7 @@ aliases:
   - Task List
 created: 2026-08-17
 status: active
-last_updated: 2026-08-21
+last_updated: 2026-08-24
 ---
 
 # 📋 Tasks & Implementation Roadmap
@@ -22,6 +22,13 @@ Return to [[Index]] | View Architecture [[Architecture]] | Module Docs [[Modules
 
 ## 🟢 Completed Milestones (v1.4 Release)
 
+- [x] **Scrollbar De-duplication & Unified Workspace Flow (v1.4.4)**
+  - [x] Eliminate nested vertical scrollbar in `.terminal-content` and delegate vertical scrolling cleanly to workspace `.app-main`.
+  - [x] Retain horizontal-only code scrolling in `.code-area` to prevent double scrollbars.
+- [x] **Terminal Output Vertical Scroll & Alignment Fix (v1.4.3)**
+  - [x] Fix line number gutter and code line height synchronization (`height: 1.6em; line-height: 1.6`).
+  - [x] Ensure full vertical scrolling on `.terminal-content` without bottom line truncation.
+  - [x] Add generous bottom padding to `.code-area` and `.gutter` to clear horizontal scrollbars.
 - [x] **Cisco Catalyst 4500-X 48P Model Upgrade (v1.4.2)**
   - [x] Update Cisco Catalyst 4500-X model from 32P to 48P (`GigabitEthernet1/1/1` – `48`) with uplinks `GigabitEthernet1/1/45` – `48` in `devices.js`.
   - [x] Update documentation in `DevicesData.md`.

@@ -221,6 +221,23 @@ html, body {
   padding: 24px 32px 48px;
 }
 
+.app-main::-webkit-scrollbar {
+  width: 6px;
+}
+
+.app-main::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+.app-main::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 3px;
+}
+
+.app-main::-webkit-scrollbar-thumb:hover {
+  background: var(--border-focus);
+}
+
 /* Header */
 .main-header {
   display: flex;
@@ -1068,35 +1085,35 @@ html, body {
 /* Terminal Body & Line Gutter */
 .terminal-content {
   display: flex;
-  padding: 12px 0;
-  max-height: 420px;
-  overflow-y: auto;
-  overflow-x: hidden;
+  padding: 14px 0 0 0;
   min-width: 0;
+  position: relative;
 }
 
 .gutter {
   display: flex;
   flex-direction: column;
-  padding: 0 12px 0 16px;
+  padding: 0 12px 14px 16px;
   border-right: 1px solid rgba(255, 255, 255, 0.05);
   user-select: none;
   flex-shrink: 0;
 }
 
 .gutter-num {
-  font-size: 11px;
+  font-size: 12px;
   color: #334766;
   text-align: right;
   line-height: 1.6;
+  height: 1.6em;
+  display: block;
 }
 
 .code-area {
   flex: 1;
   min-width: 0;
-  padding: 0 16px 8px;
+  padding: 0 16px 14px;
   overflow-x: auto;
-  overflow-y: hidden;
+  overflow-y: visible;
 }
 
 .code-area::-webkit-scrollbar {
@@ -1122,12 +1139,15 @@ html, body {
   white-space: pre;
   width: max-content;
   min-width: 100%;
+  margin: 0;
 }
 
 .code-line {
   display: block;
   color: #CBD5E1;
   white-space: pre;
+  height: 1.6em;
+  line-height: 1.6;
 }
 
 /* Syntax Highlighting */
