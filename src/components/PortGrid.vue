@@ -43,7 +43,8 @@
           <span class="legend-dot access"></span> Access Port
         </span>
         <span class="legend-item">
-          <span class="legend-dot uplink"></span> Uplink / Trunk
+          <span class="legend-dot uplink"></span>
+          {{ store.brand === 'cisco' && store.uplinksAsAccess ? 'Uplink / Unprotected Access' : 'Uplink / Trunk' }}
         </span>
         <span class="legend-item" v-if="store.servicePort || store.mtServicePort">
           <span class="legend-dot service"></span> Service Port

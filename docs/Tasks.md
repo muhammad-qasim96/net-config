@@ -9,7 +9,7 @@ aliases:
   - Task List
 created: 2026-08-17
 status: active
-last_updated: 2026-08-24
+last_updated: 2026-12-01
 ---
 
 # 📋 Tasks & Implementation Roadmap
@@ -19,6 +19,12 @@ This note tracks completed milestones, current backlog tasks, and future feature
 Return to [[Index]] | View Architecture [[Architecture]] | Module Docs [[Modules]]
 
 ---
+
+## 🟢 Completed Milestones (v1.5 Release)
+
+- [x] **Cisco Uplinks as Access Ports (v1.5.0)**
+  - [x] Add a Cisco-only switch that applies the Access VLAN to selected uplinks and clears switchport protection.
+  - [x] Document the control in [[UIComponents]] and its generator behavior in [[ConfigStore]].
 
 ## 🟢 Completed Milestones (v1.4 Release)
 

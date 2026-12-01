@@ -8,7 +8,7 @@ aliases:
   - System Architecture
 created: 2026-08-17
 status: active
-last_updated: 2026-08-17
+last_updated: 2026-12-01
 ---
 
 # 🏗️ System Architecture & Design
@@ -49,6 +49,11 @@ sequenceDiagram
 
     User->>View: Input IP, Gateway, Subnet & Select Ports
     View->>Store: Update reactive refs (`ip`, `mask`, `selectedPorts`)
+
+    opt Cisco uplink mode
+        User->>View: Enable Use Uplinks as Access Ports
+        View->>Store: Set `uplinksAsAccess` for Cisco configuration generation
+    end
 
     User->>View: Click "Generate Configuration"
     View->>Store: Call `generate()`

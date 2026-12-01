@@ -56,8 +56,26 @@
         </span>
         <div class="switch-text">
           <span class="switch-title">Switchport Protected (L2 Client Isolation)</span>
-          <span class="field-hint">Blocks direct frame forwarding between access ports on the same switch</span>
+          <span class="field-hint">Blocks direct forwarding between protected ports on the same switch.</span>
         </div>
+      </label>
+    </div>
+
+    <div v-if="store.currentModel?.uplinks.length" class="toggle-container">
+      <label class="switch-control" for="toggle-uplinks-as-access">
+        <span class="switch-track">
+          <input
+            id="toggle-uplinks-as-access"
+            v-model="store.uplinksAsAccess"
+            type="checkbox"
+            role="switch"
+          />
+          <span class="switch-thumb"></span>
+        </span>
+        <span class="switch-text">
+          <span class="switch-title">Use Uplinks as Access Ports</span>
+          <span class="field-hint">Selected uplinks use the Access VLAN with switchport protection off.</span>
+        </span>
       </label>
     </div>
   </section>

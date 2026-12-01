@@ -9,7 +9,7 @@ aliases:
   - configStore.js
 created: 2026-08-17
 status: active
-last_updated: 2026-08-17
+last_updated: 2026-12-01
 ---
 
 # ⚡ Module: `configStore.js` (Pinia State Store)
@@ -45,6 +45,7 @@ import { DEVICES } from '@/data/devices'
 | `servicePort` | `ref<string>` | `''` | Cisco service port override |
 | `vlanId` | `ref<string>` | `'1'` | Cisco access VLAN ID |
 | `portsProtected` | `ref<boolean>` | `true` | Cisco switchport protected flag |
+| `uplinksAsAccess` | `ref<boolean>` | `false` | Cisco uplink access mode for selected ports. Resets when the device model changes. |
 | `bridgeName` | `ref<string>` | `'bridge1'` | MikroTik bridge interface name |
 | `mtServicePort` | `ref<string>` | `''` | MikroTik service port override |
 | `useHorizon` | `ref<boolean>` | `true` | MikroTik bridge port horizon isolation flag |
@@ -113,68 +114,17 @@ function maskToCIDR(m) {
 ```
 
 ### 3. Cisco IOS Configuration Synthesis (`generateCisco`)
-Outputs structured tabs containing pure configuration commands (`Main config`) and verification commands (`Verify`) with no comment markers:
 
-```javascript
-function generateCisco() {
-  const model = currentModel.value
-  const mgmt = model.mgmtIface || 'Vlan1'
-  const vlan = vlanId.value || '1'
-  const lines = []
+The generator groups selected Cisco ports by configuration before collapsing contiguous interfaces into ranges.
 
-  lines.push('configure terminal')
-  if (hostname.value) lines.push(`hostname ${hostname.value}`)
-  if (password.value) lines.push(`enable secret ${password.value}`)
+| Ports | Generated commands |
+| :--- | :--- |
+| Regular access ports | `switchport mode access`, `switchport access vlan <id>`, and `switchport protected` when `portsProtected` is enabled |
+| Uplinks with `uplinksAsAccess` off | `switchport mode trunk` |
+| Uplinks with `uplinksAsAccess` on | `switchport mode access`, `switchport access vlan <id>`, and `no switchport protected` |
+| Service port | `switchport mode access` and `no switchport protected`. The generator also assigns the Access VLAN when the service port is a selected uplink and `uplinksAsAccess` is on. |
 
-  if (vlan !== '1') {
-    lines.push(`vlan ${vlan}`)
-    lines.push(`  name VLAN_${vlan}`)
-    lines.push('exit')
-  }
-
-  const accessPortsToConfig = selectedPorts.value.filter((p) => p !== servicePort.value)
-  if (accessPortsToConfig.length > 0) {
-    const ranges = collapseRanges(accessPortsToConfig)
-    ranges.forEach((r) => {
-      const cmd = r.includes(' - ') ? `interface range ${r}` : `interface ${r}`
-      lines.push(cmd)
-      lines.push('  switchport mode access')
-      lines.push(`  switchport access vlan ${vlan}`)
-      if (portsProtected.value) lines.push('  switchport protected')
-      lines.push('  no shutdown')
-      lines.push('exit')
-    })
-  }
-
-  lines.push(`interface ${mgmt}`)
-  lines.push(`  ip address ${ip.value} ${mask.value}`)
-  lines.push('  no shutdown')
-  lines.push('exit')
-  lines.push(`ip default-gateway ${gateway.value}`)
-  if (dns.value) lines.push(`ip name-server ${dns.value}`)
-
-  lines.push('line console 0')
-  lines.push(`  password ${password.value || 'cisco'}`)
-  lines.push('  login')
-  lines.push('exit')
-  lines.push('line vty 0 4')
-  lines.push(`  password ${password.value || 'cisco'}`)
-  lines.push('  login')
-  lines.push('exit')
-  lines.push('end')
-  lines.push('write memory')
-
-  return {
-    'Main config': lines,
-    Verify: [
-      'show vlan brief',
-      `show interface ${mgmt}`,
-      'show interfaces status',
-      `ping ${gateway.value}`
-    ]
-  }
-}
-```
+Each port block includes `no shutdown`. The **Main config** tab also sets up the management interface on the Access VLAN, the default gateway, and device login. The **Verify** tab shows commands to check VLANs, interface status, and gateway reachability. [Generator source](../../src/stores/configStore.js)
 
 ### 4. MikroTik RouterOS Configuration Synthesis (`generateMikroTik`)
 Handles standard switch/bridge deployments as well as dedicated **RB912 BaseBox** wireless link/sector script generation:
