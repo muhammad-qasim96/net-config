@@ -27,7 +27,6 @@ export const useConfigStore = defineStore('config', () => {
   const selectedPorts = ref([])
 
   // ── Cisco options ─────────────────────────────────────
-  const servicePort = ref('')
   const vlanId = ref('1')
   const portsProtected = ref(true)
   const uplinksAsAccess = ref(false)
@@ -51,7 +50,6 @@ export const useConfigStore = defineStore('config', () => {
     currentModel,
     (model) => {
       selectedPorts.value = [...accessPorts.value]
-      servicePort.value = ''
       mtServicePort.value = ''
       uplinksAsAccess.value = false
     },
@@ -200,7 +198,6 @@ export const useConfigStore = defineStore('config', () => {
     const model = currentModel.value
     const vlan = vlanId.value || '1'
     const mgmt = `vlan ${vlan}`
-    const service = servicePort.value
     const lines = []
 
     lines.push('configure terminal')
@@ -214,9 +211,7 @@ export const useConfigStore = defineStore('config', () => {
     }
 
     // Access ports
-    const accessPortsToConfig = selectedPorts.value.filter(
-      (p) => !model.uplinks.includes(p) && p !== service
-    )
+    const accessPortsToConfig = selectedPorts.value.filter((p) => !model.uplinks.includes(p))
     if (accessPortsToConfig.length > 0) {
       const ranges = collapseRanges(accessPortsToConfig)
       ranges.forEach((r) => {
@@ -231,9 +226,7 @@ export const useConfigStore = defineStore('config', () => {
     }
 
     // Uplink ports
-    const uplinkPortsToConfig = selectedPorts.value.filter(
-      (p) => model.uplinks.includes(p) && p !== service
-    )
+    const uplinkPortsToConfig = selectedPorts.value.filter((p) => model.uplinks.includes(p))
     if (uplinkPortsToConfig.length > 0) {
       const ranges = collapseRanges(uplinkPortsToConfig)
       ranges.forEach((r) => {
@@ -249,17 +242,6 @@ export const useConfigStore = defineStore('config', () => {
         lines.push('  no shutdown')
         lines.push('exit')
       })
-    }
-
-    if (service) {
-      lines.push(`interface ${service}`)
-      lines.push('  switchport mode access')
-      if (uplinksAsAccess.value && isUplink(service) && isSelected(service)) {
-        lines.push(`  switchport access vlan ${vlan}`)
-      }
-      lines.push('  no switchport protected')
-      lines.push('  no shutdown')
-      lines.push('exit')
     }
 
     lines.push(`interface ${mgmt}`)
@@ -387,7 +369,6 @@ export const useConfigStore = defineStore('config', () => {
     selectedPorts,
     portsProtected,
     uplinksAsAccess,
-    servicePort,
     vlanId,
     bridgeName,
     mtServicePort,

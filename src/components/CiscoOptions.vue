@@ -4,47 +4,29 @@
       <span class="step-badge">4</span>
       <span>Cisco Switchport & VLAN</span>
     </div>
-    <div class="form-grid">
-      <!-- Service Port -->
-      <div class="field">
-        <label for="cisco-service-port">
-          <span>Service Port</span>
-          <span class="opt-tag">optional</span>
-        </label>
-        <div class="select-container">
-          <select id="cisco-service-port" v-model="store.servicePort" class="mono">
-            <option value="">— None (Standard Access) —</option>
-            <option v-for="p in (store.currentModel?.ports || [])" :key="p" :value="p">{{ p }}</option>
-          </select>
-        </div>
-        <span class="field-hint">Access mode without protection — for server or management links.</span>
+    <div class="field">
+      <label for="cisco-vlan-id">
+        <span>Access VLAN ID</span>
+      </label>
+      <div class="input-container">
+        <span class="input-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 17 12 22 22 17" />
+            <polyline points="2 12 12 17 22 12" />
+          </svg>
+        </span>
+        <input
+          id="cisco-vlan-id"
+          v-model.trim="store.vlanId"
+          type="number"
+          min="1"
+          max="4094"
+          placeholder="1"
+          class="mono"
+        />
       </div>
-
-      <!-- Access VLAN -->
-      <div class="field">
-        <label for="cisco-vlan-id">
-          <span>Access VLAN ID</span>
-        </label>
-        <div class="input-container">
-          <span class="input-icon">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="12 2 2 7 12 12 22 7 12 2" />
-              <polyline points="2 17 12 22 22 17" />
-              <polyline points="2 12 12 17 22 12" />
-            </svg>
-          </span>
-          <input
-            id="cisco-vlan-id"
-            v-model.trim="store.vlanId"
-            type="number"
-            min="1"
-            max="4094"
-            placeholder="1"
-            class="mono"
-          />
-        </div>
-        <span class="field-hint">Default is 1. Applies VLAN membership to all access ports and SVI.</span>
-      </div>
+      <span class="field-hint">Default is 1. Applies VLAN membership to all access ports and SVI.</span>
     </div>
 
     <!-- Toggle Port Protection -->
