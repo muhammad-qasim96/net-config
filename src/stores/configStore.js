@@ -30,6 +30,7 @@ export const useConfigStore = defineStore('config', () => {
   const servicePort = ref('')
   const vlanId = ref('1')
   const portsProtected = ref(true)
+  const uplinksAsAccess = ref(false)
 
   // ── MikroTik options ──────────────────────────────────
   const bridgeName = ref('bridge1')
@@ -52,6 +53,7 @@ export const useConfigStore = defineStore('config', () => {
       selectedPorts.value = [...accessPorts.value]
       servicePort.value = ''
       mtServicePort.value = ''
+      uplinksAsAccess.value = false
     },
     { immediate: true }
   )
@@ -228,7 +230,7 @@ export const useConfigStore = defineStore('config', () => {
       })
     }
 
-    // Uplink / Trunk ports
+    // Uplink ports
     const uplinkPortsToConfig = selectedPorts.value.filter(
       (p) => model.uplinks.includes(p) && p !== service
     )
@@ -237,7 +239,13 @@ export const useConfigStore = defineStore('config', () => {
       ranges.forEach((r) => {
         const cmd = r.includes(' - ') ? `interface range ${r}` : `interface ${r}`
         lines.push(cmd)
-        lines.push('  switchport mode trunk')
+        if (uplinksAsAccess.value) {
+          lines.push('  switchport mode access')
+          lines.push(`  switchport access vlan ${vlan}`)
+          lines.push('  no switchport protected')
+        } else {
+          lines.push('  switchport mode trunk')
+        }
         lines.push('  no shutdown')
         lines.push('exit')
       })
@@ -246,6 +254,9 @@ export const useConfigStore = defineStore('config', () => {
     if (service) {
       lines.push(`interface ${service}`)
       lines.push('  switchport mode access')
+      if (uplinksAsAccess.value && isUplink(service) && isSelected(service)) {
+        lines.push(`  switchport access vlan ${vlan}`)
+      }
       lines.push('  no switchport protected')
       lines.push('  no shutdown')
       lines.push('exit')
@@ -375,6 +386,7 @@ export const useConfigStore = defineStore('config', () => {
     password,
     selectedPorts,
     portsProtected,
+    uplinksAsAccess,
     servicePort,
     vlanId,
     bridgeName,
