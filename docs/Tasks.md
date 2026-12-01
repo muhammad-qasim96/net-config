@@ -22,6 +22,8 @@ Return to [[Index]] | View Architecture [[Architecture]] | Module Docs [[Modules
 
 ## 🟢 Completed Milestones (v1.5 Release)
 
+- [x] **Cisco Options Cleanup (v1.5.1)**
+  - [x] Remove the Cisco Service Port override. Use the uplink access switch for unprotected uplinks.
 - [x] **Cisco Uplinks as Access Ports (v1.5.0)**
   - [x] Add a Cisco-only switch that applies the Access VLAN to selected uplinks and clears switchport protection.
   - [x] Document the control in [[UIComponents]] and its generator behavior in [[ConfigStore]].

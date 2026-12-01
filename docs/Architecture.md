@@ -92,7 +92,7 @@ netconfig/
 │   │   ├── BrandSelector.vue     # Vendor brand selector (Cisco / MikroTik)
 │   │   ├── ModelSelector.vue     # Device model picker
 │   │   ├── NetworkForm.vue       # IP/Subnet/Gateway/DNS/Hostname input grid
-│   │   ├── CiscoOptions.vue      # Cisco-specific parameters (VLAN ID, Service Port, Protected)
+│   │   ├── CiscoOptions.vue      # Access VLAN, port protection, and uplink access mode
 │   │   ├── MikrotikOptions.vue   # MikroTik-specific parameters (Bridge Name, Horizon, FastFwd)
 │   │   ├── PortGrid.vue          # Interactive Ethernet port selection matrix
 │   │   └── ConfigOutput.vue      # Tabbed CLI script viewer & clipboard / file export

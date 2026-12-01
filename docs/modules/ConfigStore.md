@@ -42,7 +42,6 @@ import { DEVICES } from '@/data/devices'
 | `dns` | `ref<string>` | `''` | DNS server IP (optional) |
 | `password` | `ref<string>` | `''` | Enable/Admin secret password (optional) |
 | `selectedPorts` | `ref<Array<string>>` | `[...]` | List of currently selected port names |
-| `servicePort` | `ref<string>` | `''` | Cisco service port override |
 | `vlanId` | `ref<string>` | `'1'` | Cisco access VLAN ID |
 | `portsProtected` | `ref<boolean>` | `true` | Cisco switchport protected flag |
 | `uplinksAsAccess` | `ref<boolean>` | `false` | Cisco uplink access mode for selected ports. Resets when the device model changes. |
@@ -122,7 +121,6 @@ The generator groups selected Cisco ports by configuration before collapsing con
 | Regular access ports | `switchport mode access`, `switchport access vlan <id>`, and `switchport protected` when `portsProtected` is enabled |
 | Uplinks with `uplinksAsAccess` off | `switchport mode trunk` |
 | Uplinks with `uplinksAsAccess` on | `switchport mode access`, `switchport access vlan <id>`, and `no switchport protected` |
-| Service port | `switchport mode access` and `no switchport protected`. The generator also assigns the Access VLAN when the service port is a selected uplink and `uplinksAsAccess` is on. |
 
 Each port block includes `no shutdown`. The **Main config** tab also sets up the management interface on the Access VLAN, the default gateway, and device login. The **Verify** tab shows commands to check VLANs, interface status, and gateway reachability. [Generator source](../../src/stores/configStore.js)
 

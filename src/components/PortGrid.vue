@@ -23,7 +23,7 @@
         :class="{
           selected: store.isSelected(port),
           uplink: store.isUplink(port),
-          service: store.servicePort === port || store.mtServicePort === port
+          service: store.mtServicePort === port
         }"
         :title="`${port} (Click to toggle)`"
         :aria-checked="store.isSelected(port)"
@@ -32,7 +32,7 @@
       >
         <span class="port-name">{{ shortName(port) }}</span>
         <span v-if="store.isUplink(port)" class="uplink-pill">UL</span>
-        <span v-else-if="store.servicePort === port || store.mtServicePort === port" class="service-pill">SVC</span>
+        <span v-else-if="store.mtServicePort === port" class="service-pill">SVC</span>
       </button>
     </div>
 
@@ -46,7 +46,7 @@
           <span class="legend-dot uplink"></span>
           {{ store.brand === 'cisco' && store.uplinksAsAccess ? 'Uplink / Unprotected Access' : 'Uplink / Trunk' }}
         </span>
-        <span class="legend-item" v-if="store.servicePort || store.mtServicePort">
+        <span class="legend-item" v-if="store.mtServicePort">
           <span class="legend-dot service"></span> Service Port
         </span>
       </div>
