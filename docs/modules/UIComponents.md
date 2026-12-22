@@ -10,7 +10,7 @@ aliases:
   - Vue Components
 created: 2026-08-17
 status: active
-last_updated: 2026-12-01
+last_updated: 2026-12-22
 ---
 
 # 🎨 Module: Vue UI Components & Views
@@ -73,7 +73,7 @@ graph TD
 * **Files**: `src/components/CiscoOptions.vue` & `src/components/MikrotikOptions.vue`
 * **Role**: Rendered conditionally (`v-if="store.brand === 'cisco'"` vs `v-else`).
   * **Cisco Options**: Access VLAN ID input (`store.vlanId`), Switchport Protected toggle (`store.portsProtected`), and uplink access mode (`store.uplinksAsAccess`).
-    * Enable **Use Uplinks as Access Ports**, select individual uplinks or use **Uplinks** in Port Selection, then select **Generate Configuration**. Selected uplinks use the Access VLAN with switchport protection off. The option defaults to off and resets when the device model changes.
+    * Enable **Use Uplinks as Access Ports**, select individual uplinks or use **Uplinks** in Port Selection, then select **Generate Configuration**. Selected uplinks use the Access VLAN with switchport protection off. The option defaults to on and resets when the device model changes.
   * **MikroTik Options**: Bridge Name input (`store.bridgeName`), Service Port selector (`store.mtServicePort`), Horizon isolation toggle (`store.useHorizon`), and Fast-Forward toggle (`store.useFastFwd`).
 
 ---
