@@ -118,4 +118,28 @@ describe('generateMikroTik', () => {
       ':execute ":do { /interface bridge port add bridge=bridge1 interface=ether1 horizon=1 } on-error={}"'
     )
   })
+
+  it('defaults portsProtected and useHorizon to false', async () => {
+    const pinia = createPinia()
+    setActivePinia(pinia)
+    const store = useConfigStore(pinia)
+    assert.equal(store.portsProtected, false)
+    assert.equal(store.useHorizon, false)
+
+    store.ip = '192.168.10.2'
+    store.mask = '255.255.255.0'
+    store.gateway = '192.168.10.1'
+    store.generate()
+    assert.ok(store.configTabs['Main config'].every((l) => !l.includes('switchport protected')))
+
+    store.brand = 'mikrotik'
+    await Promise.resolve()
+    store.modelId = 'crs328'
+    await Promise.resolve()
+    store.selectAll()
+    store.generate()
+    const execLine = store.configTabs['Main config'].at(-1)
+    assert.ok(execLine.includes('horizon=none'))
+    assert.ok(!execLine.includes('horizon=1'))
+  })
 })

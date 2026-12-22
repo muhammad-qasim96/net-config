@@ -22,6 +22,8 @@ Return to [[Index]] | View Architecture [[Architecture]] | Module Docs [[Modules
 
 ## 🟢 Completed Milestones (v1.5 Release)
 
+- [x] **Default Isolation Toggles Off (v1.5.5)**
+  - [x] Default Cisco `portsProtected` (`switchport protected`) and MikroTik `useHorizon` (`horizon=1`) to `false`.
 - [x] **MikroTik Bridge Validation, Compact Loop & Tests (v1.5.4)**
   - [x] Validate MikroTik `bridgeName` against spaces and RouterOS string/command characters (`"`, `$`, `\`, `;`).
   - [x] Compact multi-port `:execute` output with `:foreach` + `[:toarray ...]` grouped by horizon.

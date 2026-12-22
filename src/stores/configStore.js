@@ -28,13 +28,13 @@ export const useConfigStore = defineStore('config', () => {
 
   // ── Cisco options ─────────────────────────────────────
   const vlanId = ref('1')
-  const portsProtected = ref(true)
+  const portsProtected = ref(false)
   const uplinksAsAccess = ref(false)
 
   // ── MikroTik options ──────────────────────────────────
   const bridgeName = ref('bridge1')
   const mtServicePort = ref('')
-  const useHorizon = ref(true)
+  const useHorizon = ref(false)
   const useFastFwd = ref(true)
   const wirelessRole = ref('sector') // 'sector' | 'link'
   const wirelessLinkMode = ref('bridge') // 'bridge' | 'station-wds'

@@ -43,11 +43,11 @@ import { DEVICES } from '@/data/devices'
 | `password` | `ref<string>` | `''` | Enable/Admin secret password (optional) |
 | `selectedPorts` | `ref<Array<string>>` | `[...]` | List of currently selected port names |
 | `vlanId` | `ref<string>` | `'1'` | Cisco access VLAN ID |
-| `portsProtected` | `ref<boolean>` | `true` | Cisco switchport protected flag |
+| `portsProtected` | `ref<boolean>` | `false` | Cisco switchport protected flag |
 | `uplinksAsAccess` | `ref<boolean>` | `false` | Cisco uplink access mode for selected ports. Resets when the device model changes. |
 | `bridgeName` | `ref<string>` | `'bridge1'` | MikroTik bridge interface name |
 | `mtServicePort` | `ref<string>` | `''` | MikroTik service port override |
-| `useHorizon` | `ref<boolean>` | `true` | MikroTik bridge port horizon isolation flag |
+| `useHorizon` | `ref<boolean>` | `false` | MikroTik bridge port horizon isolation flag |
 | `useFastFwd` | `ref<boolean>` | `true` | MikroTik bridge fast-forward flag |
 | `wirelessRole` | `ref<string>` | `'sector'` | MikroTik RB912 wireless role (`'sector'` \| `'link'`) |
 | `wirelessLinkMode` | `ref<string>` | `'bridge'` | MikroTik RB912 PtP link mode (`'bridge'` \| `'station-wds'`) |
