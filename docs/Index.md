@@ -9,7 +9,7 @@ aliases:
   - Dashboard
 created: 2026-08-17
 status: active
-last_updated: 2026-08-17
+last_updated: 2026-12-01
 ---
 
 # 🌐 NetConfig Documentation Hub (MOC)
@@ -47,13 +47,13 @@ graph TD
 
 ### 📚 Core Documentation
 * 🏗️ **[[Architecture]]**: Technology stack breakdown, reactivity flow, directory structure, and state flow.
-* 🛠️ **[[Setup-Guide]]**: Step-by-step installation, script execution, build commands, and GitHub Pages deployment.
+* 🛠️ **[[Setup-Guide]]** covers local development, production builds, and Vercel configuration.
 * 📋 **[[Tasks]]**: Active backlog, completed features, roadmap, and future enhancement plans.
 * 🧩 **[[Modules]]**: Deep-dive component and store specifications.
 
 ### 📦 Key Sub-Modules
 * ⚡ **[[ConfigStore]]**: Pinia state management store, input validation rules, and CLI generator engines (`generateCisco()`, `generateMikroTik()`).
-* 🔌 **[[DevicesData]]**: Hardware device database schema for Cisco Catalyst switches/ISR routers and MikroTik RB/CRS devices.
+* 🔌 **[[DevicesData]]** describes the hardware catalog for Cisco Catalyst switches and MikroTik RB/CRS devices.
 * 🎨 **[[UIComponents]]**: Component hierarchy (`BrandSelector`, `ModelSelector`, `NetworkForm`, `PortGrid`, `ConfigOutput`, etc.).
 
 ---
@@ -64,9 +64,8 @@ graph TD
 | :--- | :--- | :--- |
 | **Install Dependencies** | `npm install` | Download and install required node modules |
 | **Local Dev Server** | `npm run dev` | Launch local Vite server with hot module replacement (HMR) |
-| **Build Bundle** | `npm run build` | Compile optimized production distribution to `/dist` |
+| **Build Bundle** | `npm run build` | Build production assets into `dist/` |
 | **Preview Build** | `npm run preview` | Serve production build locally for verification |
-| **Deploy** | `npm run deploy` | Deploy compiled build to GitHub Pages via `gh-pages` |
 
 > [!NOTE]
 > For details on Windows PowerShell execution policy workarounds and deployment options, see the **[[Setup-Guide]]**.

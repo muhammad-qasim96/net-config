@@ -141,6 +141,8 @@ export const useConfigStore = defineStore('config', () => {
       if (!isValidVlan(vlanId.value)) {
         errors.value.push('VLAN ID must be an integer between 1 and 4094.')
       }
+    } else if (bridgeName.value && /[\s"$\\;]/.test(bridgeName.value)) {
+      errors.value.push('Bridge name cannot contain spaces or ", $, \\, ; characters.')
     }
 
     if (selectedPorts.value.length === 0) errors.value.push('Select at least one port.')
@@ -277,20 +279,21 @@ export const useConfigStore = defineStore('config', () => {
     const bridge = bridgeName.value || 'bridge1'
     const service = mtServicePort.value
     const lines = []
+    const addBridgeGroup = (ports, horizon) => {
+      if (ports.length === 1) {
+        return `:do { /interface bridge port add bridge=${bridge} interface=${ports[0]} ${horizon} } on-error={}`
+      }
+      return `:foreach p in=[:toarray \\"${ports.join(',')}\\"] do={ :do { /interface bridge port add bridge=${bridge} interface=\\$p ${horizon} } on-error={} }`
+    }
 
     if (hostname.value) lines.push(`/system identity set name=${hostname.value}`)
     if (password.value) lines.push(`/user set [find name=admin] password="${password.value}"`)
 
     if (currentModel.value.id === 'rb912') {
-      // 1. Enable wireless interface
-      lines.push('/interface wireless set wlan1 disabled=no')
-
-      // 2. Configure Bridge
+      // 1. Configure Bridge
       lines.push(`/interface bridge add name=${bridge} fast-forward=no`)
-      lines.push(`/interface bridge port add bridge=${bridge} interface=ether1 horizon=none`)
-      lines.push(`/interface bridge port add bridge=${bridge} interface=wlan1 horizon=none`)
 
-      // 3. Wireless Configuration
+      // 2. Wireless Configuration
       const freq = wirelessFrequency.value || '5225'
       const scanList = wirelessScanList.value || '5000-6000'
 
@@ -305,10 +308,13 @@ export const useConfigStore = defineStore('config', () => {
         )
       }
 
-      // 4. IP & Gateway & DNS
+      // 3. IP & Gateway & DNS
       lines.push(`/ip address add address=${ip.value}/${cidr} interface=${bridge}`)
       lines.push(`/ip route add gateway=${gateway.value}`)
       if (dns.value) lines.push(`/ip dns set servers=${dns.value} allow-remote-requests=yes`)
+
+      // Run bridge port adds last in a background job so adding the active port does not cut off the paste
+      lines.push(`:execute "${addBridgeGroup(['wlan1', 'ether1'], 'horizon=none')}"`)
 
       return {
         'Main config': lines,
@@ -326,21 +332,25 @@ export const useConfigStore = defineStore('config', () => {
     lines.push(
       `/interface bridge add name=${bridge} fast-forward=${useFastFwd.value ? 'yes' : 'no'}`
     )
-
-    if (service) {
-      lines.push(`/interface bridge port add bridge=${bridge} interface=${service} horizon=none`)
-    }
-    selectedPorts.value
-      .filter((p) => p !== service)
-      .forEach((p) => {
-        const isUl = currentModel.value.uplinks.includes(p)
-        const horizon = !isUl && useHorizon.value ? 'horizon=1' : 'horizon=none'
-        lines.push(`/interface bridge port add bridge=${bridge} interface=${p} ${horizon}`)
-      })
-
     lines.push(`/ip address add address=${ip.value}/${cidr} interface=${bridge}`)
     lines.push(`/ip route add gateway=${gateway.value}`)
     if (dns.value) lines.push(`/ip dns set servers=${dns.value} allow-remote-requests=yes`)
+
+    const nonePorts = service ? [service] : []
+    const horizonPorts = []
+    selectedPorts.value
+      .filter((p) => p !== service)
+      .forEach((p) => {
+        if (!currentModel.value.uplinks.includes(p) && useHorizon.value) horizonPorts.push(p)
+        else nonePorts.push(p)
+      })
+    const portCmds = []
+    if (nonePorts.length) portCmds.push(addBridgeGroup(nonePorts, 'horizon=none'))
+    if (horizonPorts.length) portCmds.push(addBridgeGroup(horizonPorts, 'horizon=1'))
+    if (portCmds.length > 0) {
+      // Run bridge port adds last in a background job so adding the active port does not cut off the paste
+      lines.push(`:execute "${portCmds.join('; ')}"`)
+    }
 
     return {
       'Main config': lines,

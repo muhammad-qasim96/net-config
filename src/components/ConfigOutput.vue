@@ -104,7 +104,7 @@ function lineClass(line) {
   const trimmed = line.trim()
   if (trimmed.startsWith('!') || trimmed.startsWith('#')) return 'line-comment'
   if (/^(configure terminal|end|exit|write memory)/.test(trimmed)) return 'line-keyword'
-  if (/^(interface|hostname|ip |\/ip |\/interface|\/system|\/user)/.test(trimmed)) return 'line-cmd'
+  if (/^(interface|hostname|ip |\/ip |\/interface|\/system|\/user|:execute )/.test(trimmed)) return 'line-cmd'
   if (/^(line (vty|console))/.test(trimmed)) return 'line-cmd'
   if (/^vlan \d+/.test(trimmed)) return 'line-cmd'
   if (/^\s*(switchport|spanning-tree|no |description|password|login|name |horizon=|fast-forward=)/.test(line))
@@ -114,7 +114,8 @@ function lineClass(line) {
 
 function copyTab() {
   const lines = store.configTabs[activeTab.value] || []
-  navigator.clipboard.writeText(lines.join('\n')).then(() => {
+  const text = lines.length ? `${lines.join('\n')}\n` : ''
+  navigator.clipboard.writeText(text).then(() => {
     copied.value = true
     setTimeout(() => (copied.value = false), 2000)
   })
@@ -122,7 +123,7 @@ function copyTab() {
 
 function downloadConfig() {
   const lines = store.configTabs[activeTab.value] || []
-  const content = lines.join('\n')
+  const content = lines.length ? `${lines.join('\n')}\n` : ''
   const blob = new Blob([content], { type: 'text/plain' })
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
