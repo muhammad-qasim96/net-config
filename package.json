@@ -1,11 +1,12 @@
 {
   "name": "netconfig",
-  "version": "1.5.1",
+  "version": "1.5.4",
   "private": true,
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test tests/mikrotik.test.mjs"
   },
   "dependencies": {
     "pinia": "^2.1.0",

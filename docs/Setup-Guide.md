@@ -10,12 +10,12 @@ aliases:
   - Deployment
 created: 2026-08-17
 status: active
-last_updated: 2026-08-17
+last_updated: 2026-12-01
 ---
 
 # 🛠️ Setup & Development Guide
 
-This guide provides instructions for setting up **NetConfig** locally, troubleshooting common environment issues, building for production, and deploying to GitHub Pages.
+Use this guide to run **NetConfig** locally, preview a production build, and configure Vercel hosting.
 
 Return to [[Index]] | System Architecture [[Architecture]] | Backlog [[Tasks]]
 
@@ -34,7 +34,7 @@ Ensure your development environment meets the following specifications:
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/muhammad-qasim96/net-config.git
+git clone https://github.com/muhammad-qasim96/net-config.git netconfig
 cd netconfig
 ```
 
@@ -47,86 +47,39 @@ npm install
 ```bash
 npm run dev
 ```
-The application will launch locally at `http://localhost:5173/net-config/` (or the port specified by Vite).
+Open `http://localhost:5173/` or use the URL printed by Vite.
 
-> [!WARNING]
-> **Windows PowerShell Script Execution Policy Error**:
-> On Windows systems, running `npm run dev` directly in PowerShell may yield an `UnauthorizedAccess` error due to PowerShell script execution policies (`npm.ps1 cannot be loaded`).
->
-> **Workaround 1**: Run commands using CMD prefix:
-> ```powershell
-> cmd /c npm run dev
-> ```
-> **Workaround 2**: Bypass policy in current session:
-> ```powershell
-> Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-> ```
+> [!NOTE]
+> If PowerShell blocks `npm.ps1`, use `npm.cmd` in its place, for example `npm.cmd run dev`.
 
 ---
 
 ## 🏗️ Production Build & Verification
 
 ### Compile Production Distribution
-To compile and bundle minified assets into the `/dist` directory:
-```bash
-cmd /c npm run build
+The build writes bundled assets to `dist/`.
+
+```sh
+npm run build
 ```
 
 ### Locally Preview Production Build
-Serve the compiled distribution build to verify routing and static assets prior to deployment:
-```bash
-cmd /c npm run preview
+Run the preview after building and open the URL printed by Vite.
+
+```sh
+npm run preview
 ```
 
 ---
 
-## 🚀 Deployment Workflows
+## 🚀 Vercel Hosting
 
-### Option A: Vercel Deployment (Root Domain - Recommended)
-When hosting on Vercel (`https://your-domain.vercel.app/`):
+Import the repository into Vercel and use these project settings.
 
-1. **`vite.config.js` Base Path**:
-   ```javascript
-   export default defineConfig({
-     plugins: [vue()],
-     resolve: {
-       alias: {
-         '@': fileURLToPath(new URL('./src', import.meta.url))
-       }
-     },
-     base: '/' // Serves at root domain for Vercel
-   })
-   ```
+| Setting | Value |
+| :--- | :--- |
+| Framework preset | Vite |
+| Build command | `npm run build` |
+| Output directory | `dist` |
 
-2. **SPA Rewrites (`vercel.json`)**:
-   ```json
-   {
-     "rewrites": [
-       {
-         "source": "/(.*)",
-         "destination": "/index.html"
-       }
-     ]
-   }
-   ```
-
-3. **Deploy on Vercel**:
-   - Connect repository `muhammad-qasim96/net-config` on [vercel.com](https://vercel.com).
-   - Vercel automatically runs `npm run build` and serves `/dist`.
-
----
-
-### Option B: Switch Back to GitHub Pages (Subdirectory Hosting)
-If you ever want to switch back to GitHub Pages (`https://muhammad-qasim96.github.io/net-config/`):
-
-1. **Change `vite.config.js`**:
-   Change `base: '/'` back to `base: '/net-config/'`:
-   ```javascript
-   base: '/net-config/'
-   ```
-
-2. **Trigger Deployment**:
-   ```bash
-   cmd /c npm run deploy
-   ```
-   *(This builds `/dist` and publishes directly to the `gh-pages` branch).*
+`vite.config.js` sets the base path to `/`. `vercel.json` rewrites requests to `/index.html` so Vue Router can handle navigation.

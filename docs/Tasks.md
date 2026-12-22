@@ -9,7 +9,7 @@ aliases:
   - Task List
 created: 2026-08-17
 status: active
-last_updated: 2026-12-01
+last_updated: 2026-12-22
 ---
 
 # 📋 Tasks & Implementation Roadmap
@@ -22,6 +22,15 @@ Return to [[Index]] | View Architecture [[Architecture]] | Module Docs [[Modules
 
 ## 🟢 Completed Milestones (v1.5 Release)
 
+- [x] **MikroTik Bridge Validation, Compact Loop & Tests (v1.5.4)**
+  - [x] Validate MikroTik `bridgeName` against spaces and RouterOS string/command characters (`"`, `$`, `\`, `;`).
+  - [x] Compact multi-port `:execute` output with `:foreach` + `[:toarray ...]` grouped by horizon.
+  - [x] Add `tests/mikrotik.test.mjs` (`npm test`) and deduplicate `generateMikroTik()` in [[ConfigStore]].
+- [x] **MikroTik Bridge Port Error Isolation (v1.5.3)**
+  - [x] Wrap each bridge port `add` inside `:execute` with `:do { ... } on-error={}` so already-bridged ports do not abort remaining port additions.
+- [x] **MikroTik Paste Disconnect Fix (v1.5.2)**
+  - [x] Run MikroTik IP, route, DNS, and RB912 wireless setup before attaching bridge ports, and wrap bridge port additions in a background `:execute` job.
+  - [x] Append a trailing newline when copying or exporting CLI output so the final command executes on paste.
 - [x] **Cisco Options Cleanup (v1.5.1)**
   - [x] Remove the Cisco Service Port override. Use the uplink access switch for unprotected uplinks.
 - [x] **Cisco Uplinks as Access Ports (v1.5.0)**
@@ -88,7 +97,7 @@ Return to [[Index]] | View Architecture [[Architecture]] | Module Docs [[Modules
   - [x] Fix relative favicon path in `index.html` for GitHub Pages.
   - [x] Improve `--text3` color contrast to satisfy WCAG AA standards.
 - [x] **Documentation & Deployment**
-  - [x] Configure Vite base path `/net-config/` and deployment script `npm run deploy`.
+  - [x] Set the Vite base path to `/` and configure SPA rewrites in `vercel.json`.
   - [x] Generate comprehensive Obsidian documentation vault in `/docs` and `GEMINI.md`.
 
 ---
@@ -108,9 +117,7 @@ Return to [[Index]] | View Architecture [[Architecture]] | Module Docs [[Modules
 - [ ] **Presets & Profile Management**
   - [ ] Build `PresetManager.vue` for saving switch configurations to `localStorage` and JSON export/import.
   - [ ] Include built-in templates (*Corporate Office 24P*, *CCTV Security*, *MikroTik Access Bridge*).
-- [ ] **CLI Script & Diff Viewer Upgrades**
-  - [ ] Export native vendor script extensions (`.cfg` for Cisco, `.rsc` for MikroTik).
-  - [ ] Implement Configuration Diff Viewer tab comparing modified configuration against factory default switch states.
+- [ ] **Configuration Diff Viewer** compares generated configurations with factory-default switch configurations.
 
 ---
 

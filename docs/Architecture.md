@@ -8,7 +8,7 @@ aliases:
   - System Architecture
 created: 2026-08-17
 status: active
-last_updated: 2026-12-01
+last_updated: 2026-12-22
 ---
 
 # 🏗️ System Architecture & Design
@@ -28,7 +28,7 @@ Return to [[Index]] | View [[Modules]] | Check [[Tasks]]
 | **Routing** | Vue Router | `^4.3.0` | SPA history routing (`/`) |
 | **Build System** | Vite | `^5.0.0` | Lightning-fast HMR dev server and bundler |
 | **Styling** | Vanilla CSS3 Variables | Native | Theme design tokens (`Space Grotesk`, `IBM Plex Mono`) |
-| **Deployment** | gh-pages | `^6.3.0` | GitHub Pages automated gh-pages deployment script |
+| **Hosting** | Vercel | — | Serves the Vite build from `dist/` with a rewrite to `/index.html` for SPA routing |
 
 ---
 
@@ -74,7 +74,6 @@ sequenceDiagram
 
 ```text
 netconfig/
-├── .github/                      # GitHub workflow configurations
 ├── docs/                         # Obsidian documentation vault
 │   ├── modules/                  # Detailed module documentation notes
 │   │   ├── ConfigStore.md
@@ -106,9 +105,12 @@ netconfig/
 │   │   └── HomeView.vue          # Main 2-column generator interface layout
 │   ├── App.vue                   # Root router view wrapper component
 │   └── main.js                   # Application bootstrap entry point
+├── tests/                        # Node test runner assertions
+│   └── mikrotik.test.mjs         # MikroTik validation and generator checks
 ├── GEMINI.md                     # Antigravity project sync rules for Obsidian
 ├── package.json                  # Dependencies and npm scripts
-└── vite.config.js                # Vite build configuration (base path: '/net-config/')
+├── vercel.json                   # SPA rewrite to /index.html
+└── vite.config.js                # Vite build configuration with root base path '/'
 ```
 
 ---
