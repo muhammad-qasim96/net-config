@@ -22,6 +22,8 @@ Return to [[Index]] | View Architecture [[Architecture]] | Module Docs [[Modules
 
 ## 🟢 Completed Milestones (v1.5 Release)
 
+- [x] **Default All Ports & Uplink Access Mode (v1.5.6)**
+  - [x] Select all device ports by default on load and model switch, and default Cisco `uplinksAsAccess` to `true`.
 - [x] **Default Isolation Toggles Off (v1.5.5)**
   - [x] Default Cisco `portsProtected` (`switchport protected`) and MikroTik `useHorizon` (`horizon=1`) to `false`.
 - [x] **MikroTik Bridge Validation, Compact Loop & Tests (v1.5.4)**

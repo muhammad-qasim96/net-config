@@ -41,10 +41,10 @@ import { DEVICES } from '@/data/devices'
 | `hostname` | `ref<string>` | `''` | Device hostname (optional) |
 | `dns` | `ref<string>` | `''` | DNS server IP (optional) |
 | `password` | `ref<string>` | `''` | Enable/Admin secret password (optional) |
-| `selectedPorts` | `ref<Array<string>>` | `[...]` | List of currently selected port names |
+| `selectedPorts` | `ref<Array<string>>` | `[...]` | Selected port names (defaults to all ports of the current model) |
 | `vlanId` | `ref<string>` | `'1'` | Cisco access VLAN ID |
 | `portsProtected` | `ref<boolean>` | `false` | Cisco switchport protected flag |
-| `uplinksAsAccess` | `ref<boolean>` | `false` | Cisco uplink access mode for selected ports. Resets when the device model changes. |
+| `uplinksAsAccess` | `ref<boolean>` | `true` | Cisco uplink access mode for selected ports. Resets when the device model changes. |
 | `bridgeName` | `ref<string>` | `'bridge1'` | MikroTik bridge interface name |
 | `mtServicePort` | `ref<string>` | `''` | MikroTik service port override |
 | `useHorizon` | `ref<boolean>` | `false` | MikroTik bridge port horizon isolation flag |

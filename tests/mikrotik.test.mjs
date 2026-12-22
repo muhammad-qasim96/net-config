@@ -119,24 +119,30 @@ describe('generateMikroTik', () => {
     )
   })
 
-  it('defaults portsProtected and useHorizon to false', async () => {
+  it('applies expected defaults for ports, uplinksAsAccess, portsProtected, and useHorizon', async () => {
     const pinia = createPinia()
     setActivePinia(pinia)
     const store = useConfigStore(pinia)
     assert.equal(store.portsProtected, false)
     assert.equal(store.useHorizon, false)
+    assert.equal(store.uplinksAsAccess, true)
+    assert.deepEqual(store.selectedPorts, store.currentModel.ports)
 
     store.ip = '192.168.10.2'
     store.mask = '255.255.255.0'
     store.gateway = '192.168.10.1'
     store.generate()
-    assert.ok(store.configTabs['Main config'].every((l) => !l.includes('switchport protected')))
+    const ciscoLines = store.configTabs['Main config']
+    assert.ok(ciscoLines.every((l) => l.trim() !== 'switchport protected'))
+    assert.ok(ciscoLines.includes('  no switchport protected'))
+    assert.ok(ciscoLines.every((l) => l.trim() !== 'switchport mode trunk'))
 
     store.brand = 'mikrotik'
     await Promise.resolve()
     store.modelId = 'crs328'
     await Promise.resolve()
-    store.selectAll()
+    assert.deepEqual(store.selectedPorts, store.currentModel.ports)
+    assert.equal(store.uplinksAsAccess, true)
     store.generate()
     const execLine = store.configTabs['Main config'].at(-1)
     assert.ok(execLine.includes('horizon=none'))

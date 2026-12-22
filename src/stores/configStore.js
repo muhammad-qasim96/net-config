@@ -29,7 +29,7 @@ export const useConfigStore = defineStore('config', () => {
   // ── Cisco options ─────────────────────────────────────
   const vlanId = ref('1')
   const portsProtected = ref(false)
-  const uplinksAsAccess = ref(false)
+  const uplinksAsAccess = ref(true)
 
   // ── MikroTik options ──────────────────────────────────
   const bridgeName = ref('bridge1')
@@ -49,9 +49,9 @@ export const useConfigStore = defineStore('config', () => {
   watch(
     currentModel,
     (model) => {
-      selectedPorts.value = [...accessPorts.value]
+      selectedPorts.value = [...model.ports]
       mtServicePort.value = ''
-      uplinksAsAccess.value = false
+      uplinksAsAccess.value = true
     },
     { immediate: true }
   )
